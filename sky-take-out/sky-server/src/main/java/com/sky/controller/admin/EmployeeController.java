@@ -1,11 +1,13 @@
 package com.sky.controller.admin;
 
+import com.sky.annotation.RequireRole;
 import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeEditPasswordDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
+import com.sky.enumeration.RoleType;
 import com.sky.properties.JwtProperties;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
@@ -69,6 +71,7 @@ public class EmployeeController {
      */
     @PostMapping
     @ApiOperation(value = "新增员工")
+    @RequireRole(RoleType.ADMIN)
     public Result save(@RequestBody EmployeeDTO employeeDTO){
         log.info("新增员工：{}",employeeDTO);
         employeeService.save(employeeDTO);
@@ -96,6 +99,7 @@ public class EmployeeController {
      */
     @PostMapping("/status/{status}")
     @ApiOperation(value = "启用禁用员工账号")
+    @RequireRole(RoleType.ADMIN)
     public Result startOrStop(@PathVariable Integer status,Long id){
         log.info("启用禁用员工账号：{}，{}",status,id);
         employeeService.startOrStop(status,id);
@@ -122,6 +126,7 @@ public class EmployeeController {
      */
     @PutMapping
     @ApiOperation(value = "编辑员工信息")
+    @RequireRole(RoleType.ADMIN)
     public Result update(@RequestBody EmployeeDTO employeeDTO){
         log.info("编辑员工信息：{}",employeeDTO);
         employeeService.update(employeeDTO);
