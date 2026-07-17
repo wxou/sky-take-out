@@ -6,10 +6,11 @@
 
 1. 使用 HBuilderX 导入当前目录。
 2. 修改 `utils/env.js` 中的 `baseUrl`，本地默认指向 `http://localhost:8080/user`。
-3. 在 `manifest.json` 或微信开发者工具私有配置中填写自己的 AppID。
-4. 通过 HBuilderX 运行到微信开发者工具。
+3. 无真实微信凭据时保留 `utils/env.js` 的 `useDevLogin = true`，并确保后端开发配置开启 `FRESHGO_DEV_LOGIN_ENABLED`。
+4. 使用真实 AppID/Secret 联调时将 `useDevLogin` 改为 `false`。
+5. 通过 HBuilderX 运行到微信开发者工具。
 
-仓库默认使用 `touristappid` 和本机地址，不包含真实微信凭据。发布前必须改用已备案的 HTTPS/WSS 域名。
+仓库默认使用 `touristappid`、本机地址和受开关保护的开发登录，不包含真实微信凭据。发布前必须关闭开发登录并改用已备案的 HTTPS/WSS 域名。
 
 ## FreshGo 改造
 

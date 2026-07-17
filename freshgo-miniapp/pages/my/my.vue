@@ -146,14 +146,12 @@ export default {
 		},
 		goAddress () {
       this.setAddressBackUrl('/pages/my/my')
-			// TODO
 			uni.redirectTo({
 				url: '/pages/address/address?form=' + 'my'
 			})
 		},
 		goOrder () {
 			console.log('-=-=goOrder-=-=-')
-			// TODO
 			uni.navigateTo({
 				url: '/pages/historyOrder/historyOrder'
 			})

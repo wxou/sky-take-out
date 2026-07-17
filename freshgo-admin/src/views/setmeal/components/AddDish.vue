@@ -168,7 +168,7 @@ export default class extends Vue {
   }
   // 添加商品
   private checkedListHandle(value: [string]) {
-    // TODO 实现倒序 由于value是组件内封装无法从前面添加 所有取巧处理倒序添加
+        // 组件不支持从头部插入，通过倒序保证已选商品的展示顺序。
     // 倒序展示 - 数据处理前反正 为正序
     this.checkedListAll.reverse()
     // value 是一个只包含商品名的数组 需要从 dishList中筛选出 对应的详情
