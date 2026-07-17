@@ -10,15 +10,15 @@
       @focus="selectFlavor(true)"
       @blur="outSelect(false)"
     />
-    <div v-if="mak && dishFlavorsData.length" class="flavorSelect">
+    <div v-if="mak && productSpecificationsData.length" class="flavorSelect">
       <span
-        v-for="(it, ind) in dishFlavorsData"
+        v-for="(it, ind) in productSpecificationsData"
         :key="ind"
         class="items"
         @click="checkOption(it, ind)"
         >{{ it.name }}</span
       >
-      <span v-if="dishFlavorsData == []" class="none">无数据</span>
+      <span v-if="productSpecificationsData == []" class="none">无数据</span>
     </div>
   </div>
 </template>
@@ -30,8 +30,8 @@ import { Component, Prop, Vue } from 'vue-property-decorator'
   name: 'selectInput',
 })
 export default class extends Vue {
-  @Prop({ default: [] }) private selectFlavorsData!: []
-  @Prop({ default: [] }) private dishFlavorsData!: []
+  @Prop({ default: [] }) private selectSpecificationsData!: []
+  @Prop({ default: [] }) private productSpecificationsData!: []
   @Prop({ default: '' }) private value!: number
   @Prop({ default: 0 }) private index!: number
   private keyValue = NaN

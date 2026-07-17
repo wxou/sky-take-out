@@ -278,8 +278,8 @@ export default class extends Vue {
         ;(this.ruleForm as any).price = res.data.data.price
         // this.imageUrl = `http://172.17.2.120:8080/common/download?name=${res.data.data.image}`
         this.imageUrl = res.data.data.image
-        this.checkList = res.data.data.setmealDishes
-        this.dishTable = res.data.data.setmealDishes.reverse()
+        this.checkList = res.data.data.items
+        this.dishTable = res.data.data.items.reverse()
         this.ruleForm.idType = res.data.data.categoryId
       } else {
         this.$message.error(res.data.msg)
@@ -357,9 +357,9 @@ export default class extends Vue {
         }
         if (!this.ruleForm.image) return this.$message.error('组合商品图片不能为空')
         let prams = { ...this.ruleForm } as any
-        prams.setmealDishes = this.dishTable.map((obj: any) => ({
+        prams.items = this.dishTable.map((obj: any) => ({
           copies: obj.copies,
-          dishId: obj.dishId,
+          productId: obj.productId,
           name: obj.name,
           price: obj.price
         }))

@@ -66,8 +66,8 @@
 						<view class="dish_label" @click="openDetailHandle(item)"> 月销量0</view>
 						<!-- <view class="dish_num"> {{ item.dishName }} </view> -->
 						<view class="dish_price"> <text class="ico">￥</text> {{ item.price / 100 }} </view>
-						<!-- item.flavors && item.flavors.length === 0 || item.dishNumber > 0 -->
-						<view class="dish_active" v-if="!item.flavors || item.flavors.length === 0 || item.dishNumber > 0">
+						<!-- item.specifications && item.specifications.length === 0 || item.dishNumber > 0 -->
+						<view class="dish_active" v-if="!item.specifications || item.specifications.length === 0 || item.dishNumber > 0">
 							<!-- 减少商品 -->
 							<!-- <image v-if="item.dishNumber > 0" src="../../static/btn_red.png"  @click="redDishAction(item, '普通')" class="dish_red"></image> -->
 							<image v-if="item.dishNumber >= 1" src="../../static/btn_red.png"  @click="redDishAction(item, '普通')" class="dish_red"></image>

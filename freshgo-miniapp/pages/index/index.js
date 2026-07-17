@@ -223,27 +223,27 @@ export default {
       console.log('-=-=-=addDishAction-=-=-')
 			// 实时更新obj.newCardNumber新添加的字段----加入购物车数量number
 			// item.newCardNumber++
-			if(this.orderListDataes && !this.orderListDataes.some(n => n.id == item.dishId) && this.flavorDataes.length > 0) {
+			if(this.orderListDataes && !this.orderListDataes.some(n => n.id == item.productId) && this.flavorDataes.length > 0) {
 				item.flavorRemark = JSON.stringify(this.flavorDataes)
 			}
 			// const wxUserInfo = this.baseUserInfo()
 			// 有sort字段是商品
 			let params = {
 				amount: item.price,
-				dishFlavor: this.flavorDataes.join(','),
+				productSpecification: this.flavorDataes.join(','),
 				number: 1 || item.dishNumber,
 				name: item.name,
 				image: item.image
 			}
-			if (item.type === 1 || item.dishId !== null) {
+			if (item.type === 1 || item.productId !== null) {
 				params = {
 					...params,
-					dishId: form === '购物车' ? item.dishId : item.id
+					productId: form === '购物车' ? item.productId : item.id
 				}
 			} else {
 				params = {
 					...params,
-					setmealId: form === '购物车' ? item.setmealId : item.id
+					productBundleId: form === '购物车' ? item.productBundleId : item.id
 				}
 			}
 			newAddShoppingCartAdd(params).then(res => {
@@ -270,15 +270,15 @@ export default {
 			// 	item.newCardNumber--
 			// }
 			let params = {}
-			if (item.type === 1 || item.dishId !== null) {
+			if (item.type === 1 || item.productId !== null) {
 				params = {
 					...params,
-					dishId: form === '购物车' ? item.dishId : item.id
+					productId: form === '购物车' ? item.productId : item.id
 				}
 			} else {
 				params = {
 					...params,
-					setmealId: form === '购物车' ? item.setmealId : item.id
+					productBundleId: form === '购物车' ? item.productBundleId : item.id
 				}
 			}
 			await newShoppingCartSub(params).then(res => {
@@ -319,7 +319,7 @@ export default {
 				}).catch(err => {
 				})
 				// 老接口
-				// getDishDetail({setmealId:item.dishId}).then(res => {
+				// getDishDetail({productBundleId:item.productId}).then(res => {
 				// 	this.openDetailPop = true
 				// 	this.dishMealData= res.data
 				// }).catch(err => {
@@ -333,14 +333,14 @@ export default {
       this.flavorDataes.splice(0)
 			this.moreNormDishdata = item
 			this.openMoreNormPop = true
-			this.moreNormdata = item.flavors.map(obj => ({ ...obj, value: JSON.parse(obj.value) }))
+			this.moreNormdata = item.specifications.map(obj => ({ ...obj, value: JSON.parse(obj.value) }))
       this.moreNormdata.forEach((item)=>{
         if(item.value && item.value.length>0){
           this.flavorDataes.push(item.value[0])
         }
       })
-      // this.moreNormdata = item.flavors === null ? [] : item.flavors
-			// getMoreNorm({dishId: item.dishId}).then(res => {
+      // this.moreNormdata = item.specifications === null ? [] : item.specifications
+			// getMoreNorm({productId: item.productId}).then(res => {
 			// 	this.openMoreNormPop = true
 			// 	this.moreNormdata = res.data
 			// }).catch(err => {
@@ -393,7 +393,7 @@ export default {
 			ODate && ODate.map((obj, index) => {
 				obj.dishNumber = 0
 				CData && CData.forEach((tg, ind) => {
-					if (obj.id === tg.dishId) {
+					if (obj.id === tg.productId) {
 						obj.dishNumber = tg.number
 						// 对新添加的实时更新newCardNumber字段进行赋值
 						// obj.newCardNumber = tg.number
@@ -404,7 +404,7 @@ export default {
 			// this.dishListData && this.dishListData.map((obj, index) => {
 			// 	obj.dishNumber = 0
 			// 	this.orderListDataes && this.orderListDataes.forEach((tg, ind) => {
-			// 		if (obj.id === tg.dishId) {
+			// 		if (obj.id === tg.productId) {
 			// 			obj.dishNumber = tg.number
 			// 		}
 			// 	})

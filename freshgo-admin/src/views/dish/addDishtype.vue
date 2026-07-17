@@ -80,23 +80,23 @@
         <el-form-item label="规格做法配置:">
           <el-form-item>
             <div class="flavorBox">
-              <span v-if="dishFlavors.length == 0"
+              <span v-if="productSpecifications.length == 0"
                     class="addBut"
                     @click="addFlavore">
                 + 添加规格</span>
-              <div v-if="dishFlavors.length != 0"
+              <div v-if="productSpecifications.length != 0"
                    class="flavor">
                 <div class="title">
                   <span>规格名（3个字内）</span>
                   <!-- <span class="des-box">规格标签（输入标签回车添加）</span> -->
                 </div>
                 <div class="cont">
-                  <div v-for="(item, index) in dishFlavors"
+                  <div v-for="(item, index) in productSpecifications"
                        :key="index"
                        class="items">
                     <div class="itTit">
-                      <!-- :dish-flavors-data="filterDishFlavorsData()" -->
-                      <SelectInput :dish-flavors-data="leftDishFlavors"
+                      <!-- :dish-specifications-data="filterProductSpecificationsData()" -->
+                      <SelectInput :dish-specifications-data="leftProductSpecifications"
                                    :index="index"
                                    :value="item.name"
                                    @select="selectHandle" />
@@ -114,8 +114,8 @@
                   </div>
                 </div>
                 <div v-if="
-                       !!this.leftDishFlavors.length &&
-                         this.dishFlavors.length < this.dishFlavorsData.length
+                       !!this.leftProductSpecifications.length &&
+                         this.productSpecifications.length < this.productSpecificationsData.length
                      "
                      class="addBut"
                      @click="addFlavore">
@@ -194,9 +194,9 @@ export default class extends Vue {
   private imageUrl: string = ''
   private actionType: string = ''
   private dishList: string[] = []
-  private dishFlavorsData: any[] = [] //原始规格数据
-  private dishFlavors: any[] = [] //待上传规格的数据
-  private leftDishFlavors: any[] = [] //下拉框剩余可选择的规格数据
+  private productSpecificationsData: any[] = [] //原始规格数据
+  private productSpecifications: any[] = [] //待上传规格的数据
+  private leftProductSpecifications: any[] = [] //下拉框剩余可选择的规格数据
   private vueRest = '1'
   private index = 0
   private inputStyle = { flex: 1 }
@@ -218,7 +218,7 @@ export default class extends Vue {
     stock: 0,
     image: '',
     description: '',
-    dishFlavors: [],
+    productSpecifications: [],
     status: true,
     categoryId: ''
   }
@@ -284,29 +284,29 @@ export default class extends Vue {
   }
 
   mounted() {}
-  @Watch('dishFlavors')
-  changeDishFlavors() {
-    this.getLeftDishFlavors()
+  @Watch('productSpecifications')
+  changeProductSpecifications() {
+    this.getLeftProductSpecifications()
   }
 
   //过滤已选择的规格下拉框无法再次选择
-  getLeftDishFlavors() {
+  getLeftProductSpecifications() {
     let arr = []
-    this.dishFlavorsData.map(item => {
+    this.productSpecificationsData.map(item => {
       if (
-        this.dishFlavors.findIndex(item1 => item.name === item1.name) === -1
+        this.productSpecifications.findIndex(item1 => item.name === item1.name) === -1
       ) {
         arr.push(item)
       }
     })
-    this.leftDishFlavors = arr
+    this.leftProductSpecifications = arr
   }
 
   private selectHandle(val: any, key: any, ind: any) {
-    const arrDate = [...this.dishFlavors]
-    const index = this.dishFlavorsData.findIndex(item => item.name === val)
-    arrDate[key] = JSON.parse(JSON.stringify(this.dishFlavorsData[index]))
-    this.dishFlavors = arrDate
+    const arrDate = [...this.productSpecifications]
+    const index = this.productSpecificationsData.findIndex(item => item.name === val)
+    arrDate[key] = JSON.parse(JSON.stringify(this.productSpecificationsData[index]))
+    this.productSpecifications = arrDate
   }
 
   private async init() {
@@ -315,14 +315,14 @@ export default class extends Vue {
         this.ruleForm = { ...res.data.data }
         this.ruleForm.price = String(res.data.data.price)
         this.ruleForm.status = res.data.data.status == '1'
-        this.dishFlavors =
-          res.data.data.flavors &&
-          res.data.data.flavors.map(obj => ({
+        this.productSpecifications =
+          res.data.data.specifications &&
+          res.data.data.specifications.map(obj => ({
             ...obj,
             value: JSON.parse(obj.value)
           }))
         let arr = []
-        this.getLeftDishFlavors()
+        this.getLeftProductSpecifications()
         this.imageUrl = res.data.data.image
       } else {
         this.$message.error(res.data.msg)
@@ -332,18 +332,18 @@ export default class extends Vue {
 
   // 按钮 - 添加规格
   private addFlavore() {
-    this.dishFlavors.push({ name: '', value: [] }) // JSON.parse(JSON.stringify(this.dishFlavorsData))
+    this.productSpecifications.push({ name: '', value: [] }) // JSON.parse(JSON.stringify(this.productSpecificationsData))
   }
 
   // 按钮 - 删除规格
   private delFlavor(name: string) {
-    let ind = this.dishFlavors.findIndex(item => item.name === name)
-    this.dishFlavors.splice(ind, 1)
+    let ind = this.productSpecifications.findIndex(item => item.name === name)
+    this.productSpecifications.splice(ind, 1)
   }
 
   // 按钮 - 删除规格标签
   private delFlavorLabel(index: number, ind: number) {
-    this.dishFlavors[index].value.splice(ind, 1)
+    this.productSpecifications[index].value.splice(ind, 1)
   }
 
   //规格位置记录
@@ -360,7 +360,7 @@ export default class extends Vue {
     }
 
     if (val.target.innerText.trim() != '') {
-      this.dishFlavors[this.index].flavorData.push(val.target.innerText)
+      this.productSpecifications[this.index].flavorData.push(val.target.innerText)
       val.target.innerText = ''
     }
   }
@@ -385,7 +385,7 @@ export default class extends Vue {
   // 获取规格列表
   private getFlavorListHand() {
     // flavor flavorData
-    this.dishFlavorsData = [
+    this.productSpecificationsData = [
       { name: '甜味', value: ['无糖', '少糖', '半糖', '多糖', '全糖'] },
       { name: '温度', value: ['热饮', '常温', '去冰', '少冰', '多冰'] },
       { name: '忌口', value: ['不要葱', '不要蒜', '不要香菜', '不要辣'] },
@@ -399,16 +399,16 @@ export default class extends Vue {
       if (valid) {
         if (!this.ruleForm.image) return this.$message.error('商品图片不能为空')
         let params: any = { ...this.ruleForm }
-        // params.flavors = this.dishFlavors
+        // params.specifications = this.productSpecifications
         params.status =
           this.actionType === 'add' ? 0 : this.ruleForm.status ? 1 : 0
         // params.price *= 100
         params.categoryId = this.ruleForm.categoryId
-        params.flavors = this.dishFlavors.map(obj => ({
+        params.specifications = this.productSpecifications.map(obj => ({
           ...obj,
           value: JSON.stringify(obj.value)
         }))
-        delete params.dishFlavors
+        delete params.productSpecifications
         if (this.actionType == 'add') {
           delete params.id
           addDish(params)
@@ -418,8 +418,8 @@ export default class extends Vue {
                 if (!st) {
                   this.$router.push({ path: '/dish' })
                 } else {
-                  this.dishFlavors = []
-                  // this.dishFlavorsData = []
+                  this.productSpecifications = []
+                  // this.productSpecificationsData = []
                   this.imageUrl = ''
                   this.ruleForm = {
                     name: '',
@@ -436,7 +436,7 @@ export default class extends Vue {
                     stock: 0,
                     image: '',
                     description: '',
-                    dishFlavors: [],
+                    productSpecifications: [],
                     status: true,
                     categoryId: ''
                   }

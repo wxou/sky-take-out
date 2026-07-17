@@ -130,7 +130,7 @@ export default class extends Vue {
         }
         let newArr = res.data.data
         newArr.forEach((n: any) => {
-          n.dishId = n.id
+          n.productId = n.id
           n.copies = 1
           // n.dishCopies = 1
           n.dishName = n.name
@@ -152,7 +152,7 @@ export default class extends Vue {
       if (res && res.data && res.data.code === 1) {
         let newArr = res.data.data
         newArr.forEach((n: any) => {
-          n.dishId = n.id
+          n.productId = n.id
           n.dishName = n.name
         })
         this.dishList = newArr
