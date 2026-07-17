@@ -1,12 +1,12 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: sky-take-out-mysql
+    container_name: freshgo-mysql
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-sky_take_out_dev}
-      MYSQL_DATABASE: ${DB_NAME:-sky_take_out}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-freshgo_dev}
+      MYSQL_DATABASE: ${DB_NAME:-freshgo}
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
@@ -15,14 +15,14 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-sky_take_out_dev}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-freshgo_dev}"]
       interval: 10s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: sky-take-out-redis
+    container_name: freshgo-redis
     restart: unless-stopped
     ports:
       - "${REDIS_PORT:-6379}:6379"

@@ -8,15 +8,15 @@ spring:
     allow-circular-references: true
   datasource:
     druid:
-      driver-class-name: ${sky.datasource.driver-class-name}
-      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-      username: ${sky.datasource.username}
-      password: ${sky.datasource.password}
+      driver-class-name: ${freshgo.datasource.driver-class-name}
+      url: jdbc:mysql://${freshgo.datasource.host}:${freshgo.datasource.port}/${freshgo.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${freshgo.datasource.username}
+      password: ${freshgo.datasource.password}
   redis:
-    host: ${sky.redis.host}
-    port: ${sky.redis.port}
-    password: ${sky.redis.password}
-    database: ${sky.redis.database}
+    host: ${freshgo.redis.host}
+    port: ${freshgo.redis.port}
+    password: ${freshgo.redis.password}
+    database: ${freshgo.redis.database}
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -35,33 +35,33 @@ mybatis:
 logging:
   level:
     com:
-      sky:
+      freshgo:
         mapper: debug
         service: info
         controller: info
 
-sky:
+freshgo:
   jwt:
     # 设置jwt签名加密时使用的秘钥
-    admin-secret-key: ${SKY_ADMIN_JWT_SECRET:local-dev-admin-secret-key-change-before-production}
+    admin-secret-key: ${FRESHGO_ADMIN_JWT_SECRET:local-dev-admin-secret-key-change-before-production}
     admin-ttl: 7200000
     admin-token-name: token
 
-    user-secret-key: ${SKY_USER_JWT_SECRET:local-dev-user-secret-key-change-before-production}
+    user-secret-key: ${FRESHGO_USER_JWT_SECRET:local-dev-user-secret-key-change-before-production}
     user-ttl: 7200000
     user-token-name: authentication
   alioss:
-    endpoint: ${sky.alioss.endpoint}
-    access-key-id: ${sky.alioss.access-key-id}
-    access-key-secret: ${sky.alioss.access-key-secret}
-    bucket-name: ${sky.alioss.bucket-name}
+    endpoint: ${freshgo.alioss.endpoint}
+    access-key-id: ${freshgo.alioss.access-key-id}
+    access-key-secret: ${freshgo.alioss.access-key-secret}
+    bucket-name: ${freshgo.alioss.bucket-name}
   wechat:
-    appid: ${sky.wechat.appid}
-    secret: ${sky.wechat.secret}
-    mch-id: ${sky.wechat.mch-id}
-    mch-serial-no: ${sky.wechat.mch-serial-no}
-    private-key-file-path: ${sky.wechat.private-key-file-path}
-    api-v3-key: ${sky.wechat.api-v3-key}
-    we-chat-pay-cert-file-path: ${sky.wechat.we-chat-pay-cert-file-path}
-    notify-url: ${sky.wechat.notify-url}
-    refund-notify-url: ${sky.wechat.refund-notify-url}
+    appid: ${freshgo.wechat.appid}
+    secret: ${freshgo.wechat.secret}
+    mch-id: ${freshgo.wechat.mch-id}
+    mch-serial-no: ${freshgo.wechat.mch-serial-no}
+    private-key-file-path: ${freshgo.wechat.private-key-file-path}
+    api-v3-key: ${freshgo.wechat.api-v3-key}
+    we-chat-pay-cert-file-path: ${freshgo.wechat.we-chat-pay-cert-file-path}
+    notify-url: ${freshgo.wechat.notify-url}
+    refund-notify-url: ${freshgo.wechat.refund-notify-url}

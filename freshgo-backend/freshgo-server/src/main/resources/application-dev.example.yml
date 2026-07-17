@@ -1,11 +1,11 @@
-sky:
+freshgo:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     host: ${DB_HOST:localhost}
     port: ${DB_PORT:3306}
-    database: ${DB_NAME:sky_take_out}
+    database: ${DB_NAME:freshgo}
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:sky_take_out_dev}
+    password: ${DB_PASSWORD:freshgo_dev}
 
   redis:
     host: ${REDIS_HOST:localhost}
