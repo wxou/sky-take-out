@@ -21,7 +21,7 @@ public interface ProductMapper {
      * @param id
      * @return
      */
-    @Select("select count(id) from dish where category_id = #{categoryId}")
+    @Select("select count(id) from product where category_id = #{categoryId}")
     Integer countByCategoryId(Integer id);
 
     /**
@@ -43,14 +43,14 @@ public interface ProductMapper {
      * @param id
      * @return
      */
-    @Select("select * from dish where id = #{id}")
+    @Select("select * from product where id = #{id}")
     Product getById(Long id);
 
     /**
      * 根据id删除菜品数据
      * @param id
      */
-    @Delete("delete from dish where id = #{id}")
+    @Delete("delete from product where id = #{id}")
     void deleteById(Long id);
 
     /**
@@ -71,7 +71,7 @@ public interface ProductMapper {
      * @param categoryId
      * @return
      */
-    @Select("select * from dish where category_id = #{categoryId}")
+    @Select("select * from product where category_id = #{categoryId}")
     List<Product> listByCategoryId(Long categoryId);
 
     /**

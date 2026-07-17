@@ -22,7 +22,7 @@ public interface StaffMapper {
      * @param username
      * @return
      */
-    @Select("select * from employee where username = #{username}")
+    @Select("select * from staff where username = #{username}")
     Staff getByUsername(String username);
 
     /**
@@ -30,7 +30,7 @@ public interface StaffMapper {
      * @param employee
      */
     @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into employee (name, username, password, phone, sex, id_number, create_time, update_time, create_user, update_user, status) " +
+    @Insert("insert into staff (name, username, password, phone, sex, id_number, create_time, update_time, create_user, update_user, status) " +
             "values (#{name}, #{username}, #{password}, #{phone}, #{sex}, #{idNumber}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser}, #{status})")
     void insert(Staff employee);
 
@@ -53,7 +53,7 @@ public interface StaffMapper {
      * @param id
      * @return
      */
-    @Select("select * from employee where id = #{id}")
+    @Select("select * from staff where id = #{id}")
     Staff getById(Long id);
 
     /**
@@ -61,10 +61,10 @@ public interface StaffMapper {
      * @param employeeEditPasswordDTO
      */
     @AutoFill(value = OperationType.UPDATE)
-    //@Update("update employee set password = #{newPassword} where id = #{empId} ")
+    //@Update("update staff set password = #{newPassword} where id = #{empId} ")
     void updatePassword(StaffEditPasswordDTO employeeEditPasswordDTO);
 
-    @Update("update employee set password = #{password}, update_time = #{updateTime}, " +
+    @Update("update staff set password = #{password}, update_time = #{updateTime}, " +
             "update_user = #{employeeId} where id = #{employeeId}")
     int updatePasswordHash(@Param("employeeId") Long employeeId,
                            @Param("password") String password,

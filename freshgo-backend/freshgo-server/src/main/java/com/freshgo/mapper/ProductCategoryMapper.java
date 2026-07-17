@@ -18,7 +18,7 @@ public interface ProductCategoryMapper {
      * @param category
      */
     @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into category (type, name, sort, create_time, update_time, create_user, update_user, status) " +
+    @Insert("insert into product_category (type, name, sort, create_time, update_time, create_user, update_user, status) " +
     "values (#{type},#{name},#{sort},#{createTime},#{updateTime},#{createUser},#{updateUser},#{status})")
     void insert(ProductCategory category);
 
@@ -33,7 +33,7 @@ public interface ProductCategoryMapper {
      * 根据id删除分类数据
      * @param id
      */
-    @Delete("delete from category where id = #{id}")
+    @Delete("delete from product_category where id = #{id}")
     void deleteById(Integer id);
 
     /**

@@ -13,12 +13,13 @@ FreshGo 后端已经完成 Maven 模块、Java 包名、启动类、配置前缀
 - 地址和用户订单接口校验当前用户归属，防止横向越权。
 - 管理端/用户端 JWT 使用不同密钥、请求头和拦截器；敏感员工接口使用角色切面。
 - 员工密码支持历史 MD5 校验成功后自动升级 BCrypt。
-- Flyway 管理 V1 基线、V2 密码和幂等、V3 生鲜商品模型。
+- Flyway 管理 V1 基线、V2 密码和幂等、V3 生鲜商品模型、V4 FreshGo 领域表重命名。
+- 运行态领域表统一为 `product_category`、`product`、`product_specification`、`staff`、`product_bundle`、`product_bundle_item`，Mapper 不再依赖课程旧表名。
 - Redis/Spring Cache 用于店铺状态和商品查询，WebSocket 用于在线提醒，Spring Task 处理订单超时和门店收口。
 
 ## 验证证据
 
-- Maven `verify`：44 个测试，0 失败、0 错误、2 个需外部环境的测试跳过。
+- Maven `verify`：45 个测试，0 失败、0 错误、2 个需外部环境的测试跳过。
 - 管理端生产构建成功，小程序接口路径和鉴权配置完成静态检查。
 - 使用两套独立 MySQL 数据库、独立 Redis 测试实例和真实启动的后端，逐一请求全部 74 个 Controller 方法，两轮结果均为 74/74。
 - 全接口范围包含后台和用户端 CRUD、登录鉴权、购物车、地址、下单支付、后台履约、催单、重复下单、文件上传、报表查询、Excel 导出和支付回调。
@@ -33,6 +34,14 @@ FreshGo 后端已经完成 Maven 模块、Java 包名、启动类、配置前缀
 - 微信登录 HTTP GET 增加连接、连接池和读取超时，外网异常不再长期挂起。
 - OSS/JWT/微信配置对象的敏感字段禁止进入 `toString()`，OSS 初始化日志只保留 endpoint 和 bucket。
 - 修正旧 `sky-*` 模块、`com.sky`、旧 Java 类型和“小程序只有编译产物”等过期说明。
+- 通过 V4 原位重命名六张课程领域表，并修正编辑商品时误删套餐关联而未清理旧规格的 Mapper 错误。
+- 通用 Controller 日志递归脱敏密码、token、密钥等字段，登录参数和响应不再泄露凭据。
+
+## V4 数据库验证
+
+- 已有 `freshgo` 数据库从 V3 原位升级到 V4 后正常启动，管理/用户商品查询使用新表名成功。
+- 隔离空库从 V1 连续迁移到 V4，最终六张 FreshGo 领域表全部存在、六张课程旧表数量为 0。
+- `product` 表索引已同步迁移为 `uk_product_sku_code` 和 `idx_product_stock`。
 
 ## 当前明确边界
 

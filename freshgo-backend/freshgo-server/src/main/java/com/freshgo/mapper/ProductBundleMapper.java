@@ -21,7 +21,7 @@ public interface ProductBundleMapper {
      * @param id
      * @return
      */
-    @Select("select count(id) from setmeal where category_id = #{categoryId}")
+    @Select("select count(id) from product_bundle where category_id = #{categoryId}")
     Integer countByCategoryId(Integer id);
 
     /**
@@ -48,7 +48,7 @@ public interface ProductBundleMapper {
      * @param id
      * @return
      */
-    @Select("select * from setmeal where id = #{id}")
+    @Select("select * from product_bundle where id = #{id}")
     ProductBundle getById(Long id);
 
     /**
@@ -70,7 +70,7 @@ public interface ProductBundleMapper {
      * @return
      */
     @Select("select sd.name, sd.copies, d.image, d.description " +
-            "from setmeal_dish sd left join dish d on sd.dish_id = d.id " +
+            "from product_bundle_item sd left join product d on sd.dish_id = d.id " +
             "where sd.setmeal_id = #{setmealId}")
     List<ProductItemVO> getDishItemBySetmealId(Long setmealId);
 

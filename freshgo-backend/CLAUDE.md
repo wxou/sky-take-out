@@ -8,7 +8,7 @@ FreshGo 是 Spring Boot 2.7.3 + MyBatis 的 Maven 多模块单体后端，包名
 - `freshgo-pojo`：Entity、DTO、VO。
 - `freshgo-server`：Controller、Service、Mapper、AOP、拦截器、WebSocket 和定时任务。
 
-主要领域类使用 FreshGo 命名：`Staff`、`ProductCategory`、`Product`、`ProductSpecification`、`ProductBundle`、`ProductBundleItem`、`ShoppingCart`。数据库基线表和旧 URL 别名仍兼容教学项目，新增代码不得重新引入 `com.sky` 或旧 Java 类名。
+主要领域类使用 FreshGo 命名：`Staff`、`ProductCategory`、`Product`、`ProductSpecification`、`ProductBundle`、`ProductBundleItem`、`ShoppingCart`。运行态数据库表使用对应的 `staff`、`product_category`、`product`、`product_specification`、`product_bundle`、`product_bundle_item`；旧 URL 别名仍兼容教学项目。新增代码不得重新引入 `com.sky`、旧 Java 类名或课程旧表名。
 
 ## API 与认证
 
@@ -37,7 +37,7 @@ mvn clean verify
 mvn spring-boot:run -pl freshgo-server
 ```
 
-本地配置从 `freshgo-server/src/main/resources/application-dev.example.yml` 复制，真实密钥不得提交。Flyway 已执行迁移不可修改，后续结构变更新增 V4、V5。
+本地配置从 `freshgo-server/src/main/resources/application-dev.example.yml` 复制，真实密钥不得提交。Flyway 已执行迁移不可修改；V4 已完成领域表重命名，后续结构变更新增 V5、V6。
 
 ## 验证要求
 

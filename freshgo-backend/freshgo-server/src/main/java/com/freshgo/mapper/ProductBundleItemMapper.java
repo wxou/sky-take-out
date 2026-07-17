@@ -44,7 +44,7 @@ public interface ProductBundleItemMapper {
      * @param setmealId
      * @return
      */
-    @Delete("delete from setmeal_dish where setmeal_id = #{setmealId}")
+    @Delete("delete from product_bundle_item where setmeal_id = #{setmealId}")
     void deleteBySetmealId(Long setmealId);
 
     /**

@@ -3,20 +3,20 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.freshgo.mapper.ProductBundleItemMapper">
     <select id="getSetmealIdsByDishIds" resultType="java.lang.Long">
-        select setmeal_id from setmeal_dish where dish_id in
+        select setmeal_id from product_bundle_item where dish_id in
         <foreach collection="dishIds" item="dishId" separator="," open="(" close=")">
             #{dishId}
         </foreach>
     </select>
 
     <select id="getDishIdsBySetmealIds" resultType="java.lang.Long">
-        select distinct dish_id from setmeal_dish where setmeal_id in
+        select distinct dish_id from product_bundle_item where setmeal_id in
         <foreach collection="setmealIds" item="setmealId" separator="," open="(" close=")">
             #{setmealId}
         </foreach>
     </select>
     <insert id="insertBatch">
-        insert into setmeal_dish (setmeal_id, dish_id, name,
+        insert into product_bundle_item (setmeal_id, dish_id, name,
           price, copies) values
         <foreach collection="setmealDishes" item="setmealDish" separator=",">
             (#{setmealDish.setmealId}, #{setmealDish.dishId}, #{setmealDish.name},
@@ -25,11 +25,11 @@
     </insert>
 
     <select id="getBySetmealId" resultType="com.freshgo.entity.ProductBundleItem">
-        select * from setmeal_dish where setmeal_id = #{setmealId}
+        select * from product_bundle_item where setmeal_id = #{setmealId}
     </select>
 
     <delete id="deleteBySetmealIds">
-        delete from setmeal_dish where setmeal_id in
+        delete from product_bundle_item where setmeal_id in
         <foreach collection="setmealIds" item="setmealId" separator="," open="(" close=")">
             #{setmealId}
         </foreach>

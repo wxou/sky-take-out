@@ -24,7 +24,7 @@ public interface ProductSpecificationMapper {
      * @param dishId
      * @return
      */
-    @Delete("delete from setmeal_dish where dish_id = #{dishId}")
+    @Delete("delete from product_specification where dish_id = #{dishId}")
     void deleteByDishId(Long dishId);
 
     /**
@@ -39,6 +39,6 @@ public interface ProductSpecificationMapper {
      * @param dishId
      * @return
      */
-    @Select("select * from dish_flavor where dish_id = #{dishId}")
+    @Select("select * from product_specification where dish_id = #{dishId}")
     List<ProductSpecification> getByDishId(Long dishId);
 }
