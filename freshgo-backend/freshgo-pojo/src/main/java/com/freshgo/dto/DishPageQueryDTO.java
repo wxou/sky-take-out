@@ -4,6 +4,7 @@ import lombok.Data;
 
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import java.io.Serializable;
 
 @Data
@@ -18,6 +19,9 @@ public class DishPageQueryDTO implements Serializable {
     private Integer pageSize;
 
     private String name;
+
+    @Size(max = 64, message = "SKU编码不能超过64个字符")
+    private String skuCode;
 
     private Integer categoryId;
 

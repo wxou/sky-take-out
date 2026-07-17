@@ -9,7 +9,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * 菜品
+ * 生鲜商品。
+ *
+ * <p>为兼容既有接口暂时保留 Dish 命名，新增字段用于表达 FreshGo 商品属性。</p>
  */
 @Data
 @Builder
@@ -21,14 +23,38 @@ public class Dish implements Serializable {
 
     private Long id;
 
-    //菜品名称
+    //商品名称
     private String name;
 
-    //菜品分类id
+    //商品分类id
     private Long categoryId;
 
-    //菜品价格
+    //商品价格
     private BigDecimal price;
+
+    //商品 SKU 编码
+    private String skuCode;
+
+    //品牌
+    private String brand;
+
+    //售卖单位，例如份、盒、袋
+    private String unit;
+
+    //净含量，例如500g、12枚
+    private String netContent;
+
+    //产地
+    private String origin;
+
+    //储存条件
+    private String storageCondition;
+
+    //保质期（天）
+    private Integer shelfLifeDays;
+
+    //展示库存；本阶段不参与下单扣减
+    private Integer stock;
 
     //图片
     private String image;

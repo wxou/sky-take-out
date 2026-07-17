@@ -20,9 +20,12 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -47,6 +50,7 @@ public class DishServiceImpl implements DishService {
         Dish dish = new Dish();
 
         BeanUtils.copyProperties(dishDTO,dish);
+        applyFreshProductDefaults(dish);
 
         //向菜品表插入1条数据
         dishMapper.insert(dish);
@@ -257,5 +261,20 @@ public class DishServiceImpl implements DishService {
         }
 
         return dishVOList;
+    }
+
+    private void applyFreshProductDefaults(Dish dish) {
+        if (!StringUtils.hasText(dish.getSkuCode())) {
+            dish.setSkuCode("FG-" + UUID.randomUUID().toString()
+                    .replace("-", "")
+                    .substring(0, 12)
+                    .toUpperCase(Locale.ROOT));
+        }
+        if (!StringUtils.hasText(dish.getUnit())) {
+            dish.setUnit("份");
+        }
+        if (dish.getStock() == null) {
+            dish.setStock(0);
+        }
     }
 }
