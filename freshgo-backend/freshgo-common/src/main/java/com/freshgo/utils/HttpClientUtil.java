@@ -2,6 +2,7 @@ package com.freshgo.utils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
@@ -24,6 +25,7 @@ import java.util.Map;
 /**
  * Http工具类
  */
+@Slf4j
 public class HttpClientUtil {
 
     static final  int TIMEOUT_MSEC = 5 * 1000;
@@ -53,6 +55,7 @@ public class HttpClientUtil {
 
             //创建GET请求
             HttpGet httpGet = new HttpGet(uri);
+            httpGet.setConfig(builderRequestConfig());
 
             //发送请求
             response = httpClient.execute(httpGet);
@@ -62,7 +65,7 @@ public class HttpClientUtil {
                 result = EntityUtils.toString(response.getEntity(),"UTF-8");
             }
         }catch (Exception e){
-            e.printStackTrace();
+            log.warn("HTTP GET 请求失败: {}", e.getMessage());
         }finally {
             try {
                 if(response != null){
@@ -72,7 +75,7 @@ public class HttpClientUtil {
                     httpClient.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                log.warn("关闭 HTTP GET 资源失败: {}", e.getMessage());
             }
         }
 
@@ -121,7 +124,7 @@ public class HttpClientUtil {
                     response.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                log.warn("关闭 HTTP POST 资源失败: {}", e.getMessage());
             }
         }
 
@@ -172,7 +175,7 @@ public class HttpClientUtil {
                     response.close();
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                log.warn("关闭 HTTP JSON 资源失败: {}", e.getMessage());
             }
         }
 

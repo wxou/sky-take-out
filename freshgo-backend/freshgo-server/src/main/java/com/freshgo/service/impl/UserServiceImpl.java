@@ -51,8 +51,7 @@ public class UserServiceImpl implements UserService {
         String openid = getOpenid(userLoginDTO.getCode());
 
         if(openid == null){
-            log.warn("微信登录失败，回退到开发模式，使用默认用户");
-            openid = "dev_openid";
+            throw new LoginFailedException(MessageConstant.LOGIN_FAILED);
         }
 
         User user = userMapper.getByOpenid(openid);
@@ -102,12 +101,12 @@ public class UserServiceImpl implements UserService {
         try {
             jsonNode = objectMapper.readTree(json);
         } catch (JsonProcessingException e) {
-            log.error("解析微信接口响应失败，json:{}", json, e);
+            log.warn("解析微信登录响应失败: {}", e.getMessage());
             return null;
         }
         
         if(jsonNode == null){
-            log.error("解析微信接口响应失败，json:{}", json);
+            log.warn("解析微信登录响应失败，响应为空对象");
             return null;
         }
         

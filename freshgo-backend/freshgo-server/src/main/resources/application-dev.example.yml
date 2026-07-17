@@ -1,4 +1,9 @@
 freshgo:
+  security:
+    # 仅用于本地小程序联调；生产环境必须设为 false。
+    dev-login-enabled: ${FRESHGO_DEV_LOGIN_ENABLED:true}
+    allowed-origin-patterns: ${FRESHGO_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*}
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     host: ${DB_HOST:localhost}

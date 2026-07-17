@@ -70,8 +70,7 @@ public class WeChatPayUtil {
             CloseableHttpClient httpClient = builder.build();
             return httpClient;
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
-            return null;
+            throw new IllegalStateException("微信支付证书或私钥文件不存在", e);
         }
     }
 

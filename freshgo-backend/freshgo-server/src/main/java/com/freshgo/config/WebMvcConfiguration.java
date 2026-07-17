@@ -3,6 +3,7 @@ package com.freshgo.config;
 import com.freshgo.interceptor.JwtTokenAdminInterceptor;
 import com.freshgo.interceptor.JwtTokenUserInterceptor;
 import com.freshgo.json.JacksonObjectMapper;
+import com.freshgo.properties.SecurityProperties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -35,6 +36,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Autowired
     private JwtTokenUserInterceptor jwtTokenUserInterceptor;
 
+    @Autowired
+    private SecurityProperties securityProperties;
+
     /**
      * 注册自定义拦截器
      *
@@ -56,7 +60,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Override
     protected void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOriginPatterns("*")
+                .allowedOriginPatterns(securityProperties.getAllowedOriginPatterns().toArray(new String[0]))
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .exposedHeaders("authentication")
@@ -71,9 +75,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Bean
     public Docket docket1() {
         ApiInfo apiInfo = new ApiInfoBuilder()
-                .title("苍穹外卖项目接口文档")
+                .title("FreshGo 生鲜即时配送平台接口文档")
                 .version("2.0")
-                .description("苍穹外卖项目接口文档")
+                .description("FreshGo 管理端接口文档")
                 .build();
         Docket docket = new Docket(DocumentationType.SWAGGER_2)
                 .groupName("管理端接口")
@@ -88,9 +92,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Bean
     public Docket docket2() {
         ApiInfo apiInfo = new ApiInfoBuilder()
-                .title("苍穹外卖项目接口文档")
+                .title("FreshGo 生鲜即时配送平台接口文档")
                 .version("2.0")
-                .description("苍穹外卖项目接口文档")
+                .description("FreshGo 用户端接口文档")
                 .build();
         Docket docket = new Docket(DocumentationType.SWAGGER_2)
                 .groupName("用户端接口")

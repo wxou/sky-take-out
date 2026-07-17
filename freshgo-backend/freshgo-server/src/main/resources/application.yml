@@ -41,6 +41,9 @@ logging:
         controller: info
 
 freshgo:
+  security:
+    dev-login-enabled: ${FRESHGO_DEV_LOGIN_ENABLED:false}
+    allowed-origin-patterns: ${FRESHGO_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*}
   jwt:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: ${FRESHGO_ADMIN_JWT_SECRET:local-dev-admin-secret-key-change-before-production}

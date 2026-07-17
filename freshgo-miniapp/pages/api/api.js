@@ -1,9 +1,10 @@
 import {request} from "../../utils/request.js"
+import { useDevLogin } from "../../utils/env.js"
 
 // 用户登录
 export const userLogin = (params) => {
 	return request({
-		url: '/user/login',
+		url: useDevLogin ? '/user/loginDev' : '/user/login',
 		method: 'POST',
 		params
 	})

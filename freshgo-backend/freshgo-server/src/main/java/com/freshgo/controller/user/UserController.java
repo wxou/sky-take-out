@@ -5,6 +5,8 @@ import com.freshgo.dto.UserLoginDTO;
 import com.freshgo.entity.User;
 import com.freshgo.mapper.UserMapper;
 import com.freshgo.properties.JwtProperties;
+import com.freshgo.properties.SecurityProperties;
+import com.freshgo.exception.LoginFailedException;
 import com.freshgo.result.Result;
 import com.freshgo.service.UserService;
 import com.freshgo.utils.JwtUtil;
@@ -41,6 +43,9 @@ public class UserController {
     @Autowired
     private UserMapper userMapper;
 
+    @Autowired
+    private SecurityProperties securityProperties;
+
     @PostMapping("/login")
     @ApiOperation("微信登录")
     public Result<UserLoginVO> login(@RequestBody @Valid UserLoginDTO userLoginDTO){
@@ -54,6 +59,9 @@ public class UserController {
     @PostMapping("/loginDev")
     @ApiOperation("本地开发登录(跳过微信验证)")
     public Result<UserLoginVO> loginDev(){
+        if (!securityProperties.isDevLoginEnabled()) {
+            throw new LoginFailedException("开发登录未启用");
+        }
         log.info("本地开发登录，跳过微信验证");
 
         User user = userMapper.getById(1L);
