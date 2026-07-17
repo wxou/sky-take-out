@@ -3,7 +3,7 @@
       "path": "pages/index/index",
       "style": {
         "navigationStyle": "custom",
-        "navigationBarTitleText": "瑞吉外送"
+        "navigationBarTitleText": "FreshGo 生鲜到家"
       }
     },
     {
@@ -42,7 +42,7 @@
       "style": {
         "navigationBarTitleText": "个人中心",
         "enablePullDownRefresh": false,
-        "navigationBarBackgroundColor": "#ffc200",
+        "navigationBarBackgroundColor": "#16a36a",
         "navigationBarTextStyle": "black"
       }
     },
@@ -68,9 +68,9 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "餐掌柜",
-    "navigationBarBackgroundColor": "#E95F3C",
-    // "navigationBarBackground": "#E95F3C",
+    "navigationBarTitleText": "FreshGo",
+    "navigationBarBackgroundColor": "#16a36a",
+    // "navigationBarBackground": "#16a36a",
     "backgroundColor": "#F8F8F8"
   },
   "condition": { // 模式配置，仅开发期间生效

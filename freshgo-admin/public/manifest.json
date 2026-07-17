@@ -1,0 +1,15 @@
+{
+  "name": "FreshGo 生鲜到家",
+  "short_name": "FreshGo",
+  "icons": [
+    {
+      "src": "./freshgo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#16A36A"
+}

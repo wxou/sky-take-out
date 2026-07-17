@@ -20,7 +20,7 @@
 				</view>
 			</view>
 		</view>
-		
+
 		<scroll-view class="container" scroll-y="true">
 			<!-- 地址和历史订单 -->
 			<view class="address_order">
@@ -37,7 +37,7 @@
 					<image class="to_right" src="../../static/toRight.png" mode=""></image>
 				</view>
 			</view>
-			
+
 			<!-- 最近订单 -->
 			<view class="recent_orders">
 				<!-- 最近订单title -->
@@ -109,7 +109,7 @@ export default {
 			switch (status) {
 				case 1:
 				return '待付款'
-				case 2: 
+				case 2:
 				return '待派送'
 				case 3:
 				return '已派送'
@@ -185,7 +185,7 @@ export default {
 		.my_info {
 			height: 172rpx;
 			width: 750rpx;
-			background-color: #ffc200;
+			background-color: #16a36a;
 			display: flex;
 			// 头像
 			.head {
@@ -219,7 +219,7 @@ export default {
 						line-height: 44rpx;
 						margin-right: 12rpx;
 					}
-					
+
 					.name_type {
 						width: 32rpx;
 						height: 32rpx;
@@ -241,7 +241,7 @@ export default {
 				}
 			}
 		}
-		
+
 		.container{
 			margin-top: 20rpx;
 			height: calc(100% - 194rpx);
@@ -349,7 +349,7 @@ export default {
 						padding-left: 6rpx;
 					}
 				}
-				
+
 				// 最近订单列表
 				.order_lists {
 					.date_type {
@@ -357,7 +357,7 @@ export default {
 						border-bottom: 1px dashed #efefef;
 						height: 100rpx;
 						.time {
-							
+
 							display: inline-block;
 							opacity: 1;
 							font-size: 28rpx;
@@ -384,7 +384,7 @@ export default {
 							padding-right: 14rpx;
 						}
 						.status{
-							color: #FFC200;
+							color: #16a36a;
 						}
 					}
 					.food_num {
@@ -469,5 +469,5 @@ export default {
 			}
 		}
 		}
-	
+
 </style>

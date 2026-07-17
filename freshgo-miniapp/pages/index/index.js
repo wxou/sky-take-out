@@ -1,24 +1,24 @@
 import navBar from '../common/Navbar/navbar.vue'
-import 
-	{ 
-		openTable, 
-		getTableState, 
-		getList, 
-		clearOrder, 
+import
+	{
+		openTable,
+		getTableState,
+		getList,
+		clearOrder,
 		getMoreNorm,
-		getDishDetail, 
-		getDishList, 
-		addDish, 
-		delDish, 
-		getTableOrderDishList, 
-		// 瑞吉外卖相关的接口
-		userLogin, 
-		getCategoryList, 
-		dishListByCategoryId, 
+		getDishDetail,
+		getDishList,
+		addDish,
+		delDish,
+		getTableOrderDishList,
+		// FreshGo相关的接口
+		userLogin,
+		getCategoryList,
+		dishListByCategoryId,
 		commonDownload,
-		// 加菜
+		// 添加商品
 		addShoppingCart,
-		// 查询套餐列表的接口
+		// 查询组合装列表的接口
 		querySetmeaList,
 		// 获取购物车集合
 		getShoppingCartList,
@@ -28,7 +28,7 @@ import
 		newShoppingCartSub,
 		// 清空购物车
 		delShoppingCart,
-		// 此接口为首页查询套餐详情展示的接口
+		// 此接口为首页查询组合装详情展示的接口
 		querySetmealDishById
 	} from '../api/api.js'
 import initWebScoket from '../../utils/webscoket'
@@ -40,10 +40,10 @@ export default {
 			title: 'Hello',
 			// 去结算部分
 			openOrderCartList: false,
-			// 存放左侧滚动区域菜品分类数组
+			// 存放左侧滚动区域商品分类数组
 			typeListData: [],
 			dishListData: [],
-			// 存放右侧对应菜品每个菜名称的数组
+			// 存放右侧对应商品每个菜名称的数组
 			dishListItems: [],
 			dishDetailes: {},
 			openDetailPop: false,
@@ -52,26 +52,26 @@ export default {
 			tableInfo:null,
 			moreNormDishdata:null,
 			moreNormdata:null,
-			// 套餐中查询到的菜品名称
+			// 组合装中查询到的商品名称
 			dishMealData:null,
 			openTablePeoPleNumber: 1,
 			orderData: 0,
-			// 选中左侧菜品的索引
+			// 选中左侧商品的索引
 			typeIndex: 0,
-			// 控制菜品详情显示
+			// 控制商品详情显示
 			openTablePop: false,
 			// 规格有关的数组
 			flavorDataes: [],
 			// 加入购物车数量
 			orderDishNumber: 0,
-			// 菜品金额
+			// 商品金额
 			orderDishPrice: 0,
 			params: {
 				shopId: 'f3deb',
 				storeId: '1282344676983062530',
 				tableId: '1282346960773238786'
 			 },
-			 // 添加一个右侧number更新以后重新刷新接口的id --- 这个id来自左侧菜品分类的id
+			 // 添加一个右侧number更新以后重新刷新接口的id --- 这个id来自左侧商品分类的id
 			 rightIdAndType: {}
 		}
 	},
@@ -109,7 +109,7 @@ export default {
 		uni.onNetworkStatusChange(function(res) {
 			if (res.isConnected == false) {
 				uni.navigateTo({url: '/pages/nonet/index'})
-			} 
+			}
 		})
 		if (options) {
 			if (!options.status && !options.formOrder) {
@@ -178,11 +178,11 @@ export default {
 									})
 								},
 								fail: function (err) {
-									
+
 								}
 							})
-						
-						
+
+
 						// uni.getUserProfile({
 						// 	desc: '登录',
 						// 	success(userInfo) {
@@ -207,10 +207,10 @@ export default {
 					}
 				}
 			})
-		}, 
-		
+		},
+
 		async init () {
-			// 获取菜品和套餐分类接口
+			// 获取商品和组合装分类接口
 			getCategoryList().then(res => {
 				if (res && res.code === 1) {
 					this.typeListData = [ ...res.data ]
@@ -232,7 +232,7 @@ export default {
 		// 	}).catch(err => {
 		// 	})
 		// },
-		// 获取菜品列表
+		// 获取商品列表
 		async getDishListDataes (params, index) {
       console.log('=-=-=-=-=-=-=getDishListDataes-=-params=-',params)
 			this.rightIdAndType = {}
@@ -280,7 +280,7 @@ export default {
 		goOrder () {
 			uni.navigateTo({url: '/pages/order/index'})
 		},
-		// 加菜 - 添加菜品
+		// 添加商品 - 添加商品
 		async addDishAction (item, form) {
       console.log('this.flavorDataes',this.flavorDataes)
       // 规格
@@ -298,7 +298,7 @@ export default {
 				item.flavorRemark = JSON.stringify(this.flavorDataes)
 			}
 			// const wxUserInfo = this.baseUserInfo()
-			// 有sort字段是菜品
+			// 有sort字段是商品
 			let params = {
 				amount: item.price,
 				dishFlavor: this.flavorDataes.join(','),
@@ -321,18 +321,18 @@ export default {
 				if (res.code === 1) {
 					// this.computOrderInfo()
 					// this.setOrderNum()
-					// 菜品详情弹框隐藏---暂时这么处理，去更新购物车状态
+					// 商品详情弹框隐藏---暂时这么处理，去更新购物车状态
 					this.openDetailPop = false
 					this.openMoreNormPop = false
 					// 调用一次购物车集合---初始化
 					this.getTableOrderDishListes()
-					// 重新调取刷新右侧具体菜品列表
+					// 重新调取刷新右侧具体商品列表
 					this.getDishListDataes(this.rightIdAndType)
 				}
 			}).catch(err => {
 			})
 		},
-		// 减菜 - 添加菜品
+		// 减少商品 - 添加商品
 		async redDishAction (item, form) {
 			// 实时更新obj.newCardNumber新添加的字段----加入购物车数量number
 			// if (item.newCardNumber === 0) {
@@ -358,7 +358,7 @@ export default {
 					// this.setOrderNum()
 					// 调用一次购物车集合---初始化
 					this.getTableOrderDishListes()
-					// 重新调取刷新右侧具体菜品列表
+					// 重新调取刷新右侧具体商品列表
 					this.getDishListDataes(this.rightIdAndType)
 				}
 			}).catch(err => {
@@ -372,12 +372,12 @@ export default {
 				this.openOrderCartList = false
 				// 调用一次购物车集合---初始化
 				this.getTableOrderDishListes()
-				// 重新调取刷新右侧具体菜品列表
+				// 重新调取刷新右侧具体商品列表
 				this.getDishListDataes(this.rightIdAndType)
 			}).catch(err => {
 			})
 		},
-		// 打开菜品牌详情
+		// 打开商品牌详情
 		openDetailHandle (item) {
 			this.dishDetailes = item
 			if (item.type === 2) {
@@ -417,11 +417,11 @@ export default {
 			// }).catch(err => {
 			// })
 		},
-		// 选规格 处理一行只能选择一种 
+		// 选规格 处理一行只能选择一种
 		checkMoreNormPop (obj, item) {
 			let ind
 			let findst = obj.some(n => {
-				ind = this.flavorDataes.findIndex(o => o == n) 
+				ind = this.flavorDataes.findIndex(o => o == n)
 				return ind != -1
 			})
 			const num = this.flavorDataes.findIndex(it => it == item)
@@ -457,7 +457,7 @@ export default {
 				this.orderDishPrice += n.number * n.amount
 			})
 		},
-		// 处理点餐数量 - 更新菜品已点餐数量
+		// 处理点餐数量 - 更新商品已点餐数量
 		setOrderNum () {
 			let ODate = this.dishListData
 			let CData = this.orderListDataes
@@ -471,7 +471,7 @@ export default {
 					}
 				})
 			})
-			
+
 			// this.dishListData && this.dishListData.map((obj, index) => {
 			// 	obj.dishNumber = 0
 			// 	this.orderListDataes && this.orderListDataes.forEach((tg, ind) => {

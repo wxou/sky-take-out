@@ -63,7 +63,7 @@
 							<view class="dish_name"> {{ obj.name }} </view>
 							<view class="dish_price">× <text v-if="obj.number && obj.number > 0" class="dish_number">{{obj.number}}</text> </view>
 							<view class="dish_active">
-								<text class="ico">￥</text> {{ obj.amount / 100 }} 
+								<text class="ico">￥</text> {{ obj.amount / 100 }}
 							</view>
 						</view>
 					</view>
@@ -92,7 +92,7 @@
 		</view>
 		<view class="order_but">
 			<!-- <view class="order_but_left" @click="goback()">
-				继续加菜
+				继续添加商品
 			</view> -->
 			<view class="order_but_rit" @click="payOrderHandle()">
 				去支付

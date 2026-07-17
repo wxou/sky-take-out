@@ -1,12 +1,12 @@
 	// import uniNavBar from '@/uni_modules/uni-nav-bar/components/uni-nav-bar/uni-nav-bar.vue'
-	import { 
-		openTable, 
-		getTableState, 
+	import {
+		openTable,
+		getTableState,
 		getList,payOrder,
-		clearOrder, 
-		getDishList, 
-		addDish, 
-		delDish, 
+		clearOrder,
+		getDishList,
+		addDish,
+		delDish,
 		getTableOrderDishList,
 		// 提交订单
 		submitOrderSubmit,
@@ -16,7 +16,7 @@
 	import initWebScoket from '../../utils/webscoket'
 	import {mapState, mapMutations, mapActions} from 'vuex'
 	import { baseUrl } from '../../utils/env'
-	
+
 	export default {
 		data () {
 			return {
@@ -31,6 +31,7 @@
 				remark: '',
 				arrivalTime: '',
 				addressBookId: '',
+				requestId: '',
 				// 加入购物车数量
 				orderDishNumber: 0,
 			}
@@ -46,6 +47,7 @@
 		},
 		// components: { uniNavBar },
 		onLoad (options) {
+			this.requestId = this.createRequestId()
 			this.initPlatform()
 			this.psersonUrl = this.$store.state.baseUserInfo && this.$store.state.baseUserInfo.avatarUrl
 			this.nickName = this.$store.state.baseUserInfo && this.$store.state.baseUserInfo.nickName
@@ -63,13 +65,16 @@
 				this.gender = newAddress.sex
 				this.addressBookId = newAddress.id
 			}
-			
+
 			// 默认地址查询
 			this.getAddressBookDefault()
 		},
 		methods: {
 			...mapState(['shopInfo', 'orderListData']),
       ...mapMutations(['setAddressBackUrl']),
+			createRequestId () {
+				return `FG-${Date.now()}-${Math.random().toString(16).slice(2, 14)}`
+			},
 			init () {
 				this.computOrderInfo()
 			},
@@ -141,10 +146,12 @@
 				const params = {
 					payMethod: 1,
 					addressBookId: this.addressBookId,
-					remark: this.remark
+					remark: this.remark,
+					requestId: this.requestId
 				}
 				submitOrderSubmit(params).then(res => {
 					if (res.code === 1) {
+						this.requestId = this.createRequestId()
 						// uni.navigateTo({url: '/pages/order/success'})
 						uni.redirectTo({
 							url: '/pages/order/success'
@@ -157,7 +164,7 @@
           }
 				})
 			}
-			
+
 			// async payOrderHandle () {
 			// 	uni.login({success: (res) => {
 			// 		if(res.errMsg == 'login:ok'){

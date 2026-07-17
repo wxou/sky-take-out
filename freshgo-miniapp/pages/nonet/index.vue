@@ -17,7 +17,7 @@
 				点击刷新
 			</view>
 		</view>
-	</view>	
+	</view>
 </template>
 <script>
 	import {mapState, mapMutations, mapActions} from 'vuex'
@@ -67,4 +67,4 @@
 		}
 	}
 </style>
- 
+

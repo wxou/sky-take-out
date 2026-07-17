@@ -34,8 +34,8 @@
   },
   "compileType": "miniprogram",
   "libVersion": "2.17.0",
-  "appid": "wxffb3637a228223b8",
-  "projectname": "miniprogram-1",
+  "appid": "touristappid",
+  "projectname": "freshgo-miniapp",
   "debugOptions": {
     "hidedInDevtools": []
   },

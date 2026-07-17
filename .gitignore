@@ -22,6 +22,7 @@ Thumbs.db
 # --- Dependencies ---
 **/node_modules/
 **/node-modules/
+.pnpm-store/
 
 # Original UniApp source drop (kept locally as an untouched backup)
 /project-rjwm-weixin-uniapp/

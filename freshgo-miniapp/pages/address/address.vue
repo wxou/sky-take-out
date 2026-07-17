@@ -29,11 +29,11 @@
 				<view class="list_item_bottom">
 					<!-- :checked="Number(item.id) === current" -->
 					<label class="radio" @click.stop="getRadio(index, item)">
-						<radio class="item_radio" 
+						<radio class="item_radio"
 								v-if="testValue"
-								 color="#FFC200" 
-								 :value="item.id" 
-								 :checked="item.isDefault === 1" 
+								 color="#16a36a"
+								 :value="item.id"
+								 :checked="item.isDefault === 1"
 								 @click.stop="getRadio(index, item)"/>设为默认地址</label>
 				</view>
 			</view>
@@ -51,7 +51,7 @@
 			</button>
 		</view>
 	</view>
-	
+
 </view>
 </template>
 
@@ -112,11 +112,11 @@ export default {
 				if (res.code === 1) {
 					this.testValue = true
 					this.addressList = res.data
-					
+
 				}
 			})
 		},
-		
+
 		addOrEdit (type, item) {
 			// 编辑与新增
 			if (type === '新增') {
@@ -304,7 +304,7 @@ export default {
 			}
 		}
 	}
-	
+
 	.add_address {
 		position: fixed;
     bottom: 0rpx;
@@ -321,8 +321,8 @@ export default {
 			height: 72rpx;
 			line-height: 72rpx;
 			border-radius: 72rpx;
-			background: #ffc200;
-			border: 1px solid #ffc200;
+			background: #16a36a;
+			border: 1px solid #16a36a;
 			opacity: 1;
 			font-size: 30rpx;
 			font-family: PingFangSC, PingFangSC-Medium;

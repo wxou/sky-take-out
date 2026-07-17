@@ -5,10 +5,14 @@
 			<image class="test_image" src="../../../static/center.png"></image>
 			<span class="person-title">个人中心</span>
 		</view>
-		<image class="index_bg" src="../../../static/bg.png"></image>
-		<!-- <view class="leftNav" >
-			<image class="logo" src="/static/logo.png"></image>
-		</view> -->
+		<view class="index_bg">
+			<view class="hero-copy">
+				<text class="hero-title">FreshGo</text>
+				<text class="hero-subtitle">新鲜生活，即刻到家</text>
+			</view>
+			<view class="produce produce-one"></view>
+			<view class="produce produce-two"></view>
+		</view>
 	</view>
 </template>
 
@@ -26,7 +30,7 @@ export default {
 		// 	return num
 		// }
 		ht: function () {
-			let res = uni.getMenuButtonBoundingClientRect() 
+			let res = uni.getMenuButtonBoundingClientRect()
 			return res.top +5
 		}
 	},

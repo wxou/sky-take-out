@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">FreshGo</title>
+  <rect width="80" height="80" rx="22" fill="#16A36A"/>
+  <path d="M23 51c0-16 10-28 29-31-1 18-11 30-29 31Z" fill="#DDF8E9"/>
+  <path d="M25 57c9-13 19-22 31-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 50c12-3 21 1 25 13-12 4-21 0-25-13Z" fill="#82E0AF"/>
+</svg>

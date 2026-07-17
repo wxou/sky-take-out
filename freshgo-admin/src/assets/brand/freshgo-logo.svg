@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" role="img" aria-labelledby="title desc">
+  <title id="title">FreshGo</title>
+  <desc id="desc">FreshGo 生鲜到家品牌标识</desc>
+  <g transform="translate(4 4)">
+    <rect width="80" height="80" rx="22" fill="#16A36A"/>
+    <path d="M23 51c0-16 10-28 29-31-1 18-11 30-29 31Z" fill="#DDF8E9"/>
+    <path d="M25 57c9-13 19-22 31-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42 50c12-3 21 1 25 13-12 4-21 0-25-13Z" fill="#82E0AF"/>
+  </g>
+  <text x="104" y="52" fill="#16372A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="750" letter-spacing="-1">FreshGo</text>
+  <text x="106" y="75" fill="#5C756A" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" letter-spacing="4">生鲜到家</text>
+</svg>

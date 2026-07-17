@@ -45,7 +45,7 @@
           <text :class="{ 'active': form.type === item.type }" class="tag_text" v-for="(item) in options" :key="item.type" @click="getTextOption(item)">{{ item.name }}</text>
         </view>
       </form>
-      
+
       <view class="add_address">
         <button class="add_btn" type="primary" plain="true" @click="addAddressFun()">
           保存地址
@@ -235,7 +235,7 @@ export default {
 					icon: 'none'
 				})
 			}
-			
+
 			if (this.form.phone) {
 				const reg = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/
 				if (!reg.test(this.form.phone)) {
@@ -274,7 +274,7 @@ export default {
 					}
 				})
 			}
-			
+
 		},
 		// 删除地址
 		deleteAddressFun () {
@@ -363,7 +363,7 @@ export default {
           margin-right: 10rpx;
         }
 			}
-			
+
 			// 标签
 			.tag_text {
 				width: 68rpx;
@@ -379,7 +379,7 @@ export default {
         font-size: 24rpx;
 				&:nth-child(3) {
 					margin: 34rpx 20rpx;
-          
+
 				}
         &:nth-child(3){
           &.active{
@@ -393,14 +393,14 @@ export default {
 						border: 1px solid #e7fef8;
           }
         }
-        
+
 			}
-			
+
 			.active {
 				background: #e1f1fe;
         border: 1px solid #e1f1fe;
 			}
-		
+
 		}
 		// 详细地址
 		.detail {
@@ -424,8 +424,8 @@ export default {
 	.tag-box{
 		border-top: 1px solid #efefef;
 	}
-	
-	
+
+
 	.add_address {
 		margin: 0 auto;
 		.add_btn {
@@ -434,8 +434,8 @@ export default {
 			height: 72rpx;
 			line-height: 72rpx;
 			border-radius: 72rpx;
-			background: #ffc200;
-			border: 1px solid #ffc200;
+			background: #16a36a;
+			border: 1px solid #16a36a;
 			opacity: 1;
 			font-size: 30rpx;
 			font-family: PingFangSC, PingFangSC-Medium;
@@ -450,7 +450,7 @@ export default {
 				margin-bottom: 8rpx;
 			}
 		}
-		
+
 		.del_btn {
 			margin-top: 40rpx;
 			opacity: 1;

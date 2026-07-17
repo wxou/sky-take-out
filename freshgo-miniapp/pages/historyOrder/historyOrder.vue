@@ -15,7 +15,7 @@
 					<view class="food_num_item" v-for="(num, y) in item.orderDetails" :key="y">
 						<text class="food">{{ num.name }}</text>
 						<text class="num">x{{ num.number }}</text>
-						
+
 					</view>
 					<!-- 商品数量及金额 -->
 					<view class="numAndAum">
@@ -93,7 +93,7 @@ export default {
 			switch (status) {
 				case 1:
 				return '待付款'
-				case 2: 
+				case 2:
 				return '待派送'
 				case 3:
 				return '已派送'
@@ -154,7 +154,7 @@ export default {
 		// background-color: #fff;
 		margin:20rpx auto;
 		padding-top: 8rpx;
-		
+
 		// 历史订单列表
 		.order_lists {
 			background-color: #fff;
@@ -175,9 +175,9 @@ export default {
 				border-bottom: 1px dashed #efefef;
 				border-top: 1px solid #efefef;
 				height: 100rpx;
-				
+
 				.time {
-					
+
 					display: inline-block;
 					opacity: 1;
 					font-size: 28rpx;
@@ -204,7 +204,7 @@ export default {
 					padding-right: 14rpx;
 				}
 				.status{
-					color: #FFC200;
+					color: #16a36a;
 				}
 			}
 			.food_num {
@@ -233,7 +233,7 @@ export default {
 						margin-top: 30rpx;
 					}
 				}
-				
+
 				.numAndAum {
 					text-align: right;
 					padding-bottom: 40rpx;

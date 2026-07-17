@@ -6,11 +6,11 @@
 				<!-- 上部 -->
 				<view class="info_top">
 					<view class="info_top_left">
-						<image class="logo_ruiji" src="../../static/logo_ruiji.png"></image>
+						<view class="freshgo-mark" aria-label="FreshGo"><text>F</text><view class="leaf"></view></view>
 					</view>
 					<view class="info_top_right">
 						<view class="right_title">
-							<text>瑞吉外送</text>
+							<text>FreshGo 生鲜到家</text>
 						</view>
 						<view class="right_details">
 							<!-- 左 -->
@@ -38,16 +38,16 @@
 				<!-- 下部---信息简介 -->
 				<view class="info_bottom">
 					<text class="word">
-						简介: 瑞吉外送是综合外送平台，定位“大众化的外送平台”旨在为顾客打造专业的外送平台。
+						新鲜蔬果、肉禽蛋奶与日常食材，严选产地，快捷送达。
 					</text>
 				</view>
 			</view>
 		</view>
-		
+
 		<view class="restaurant_menu_list">
 			<scroll-view class="type_list" scroll-y="true" scroll-top="0rpx" v-if="typeListData.length > 0 ">
 				<view class="type_item" :class="{active: typeIndex == index}" v-for="(item, index) in typeListData" :key="index" @click="getDishListDataes(item, index)">
-					{{ item.name }} 
+					{{ item.name }}
 				</view>
 				<view class="seize_seat"></view>
 			</scroll-view>
@@ -68,13 +68,13 @@
 						<view class="dish_price"> <text class="ico">￥</text> {{ item.price / 100 }} </view>
 						<!-- item.flavors && item.flavors.length === 0 || item.dishNumber > 0 -->
 						<view class="dish_active" v-if="!item.flavors || item.flavors.length === 0 || item.dishNumber > 0">
-							<!-- 减菜 -->
+							<!-- 减少商品 -->
 							<!-- <image v-if="item.dishNumber > 0" src="../../static/btn_red.png"  @click="redDishAction(item, '普通')" class="dish_red"></image> -->
 							<image v-if="item.dishNumber >= 1" src="../../static/btn_red.png"  @click="redDishAction(item, '普通')" class="dish_red"></image>
 							<!-- <image v-if="item.newCardNumber > 0" src="../../static/btn_red.png"  @click="redDishAction(item, '普通')" class="dish_red"></image> -->
 							<text v-if="item.dishNumber > 0" class="dish_number">{{item.dishNumber}}</text>
 							<!-- <text v-if="item.newCardNumber > 0" class="dish_number">{{item.newCardNumber}}</text> -->
-							<!-- 加菜 -->
+							<!-- 添加商品 -->
 							<image src="../../static/btn_add.png" class="dish_add" @click="addDishAction(item, '普通')"></image>
 						</view>
 						<view class="dish_active_btn" v-else>
@@ -85,8 +85,8 @@
 				<view class="seize_seat"></view>
 			</scroll-view >
 			<view class="no_dish" v-else>
-				<view v-if="typeListData.length > 0 ">该分类下暂无菜品</view>
-			</view>	
+				<view v-if="typeListData.length > 0 ">该分类下暂无商品</view>
+			</view>
 		</view>
 		<view class="mask-box"></view>
 		<!-- orderListData().dishList.length === 0 -->
@@ -171,8 +171,8 @@
 			</view>
 		</view>
 		<!-- 多规格 - end -->
-		<!-- 菜品详情 - start -->
-		<!-- openDetailHandle 这个函数触发的菜品详情 -->
+		<!-- 商品详情 - start -->
+		<!-- openDetailHandle 这个函数触发的商品详情 -->
 		<view class="pop_mask " v-show="openDetailPop" style="z-index: 9999;" >
 			<view class="dish_detail_pop" v-if="dishDetailes.type == 1">
 				<image mode="aspectFill" class="div_big_image" :src="getNewImage(dishDetailes.image)"></image>
@@ -232,15 +232,15 @@
 				</view>
 			</view>
 		</view>
-		<!-- 菜品详情 - end -->
+		<!-- 商品详情 - end -->
 		<!-- 购物车弹框 - start -->
 		<view class="pop_mask " v-show="openOrderCartList"  @click="openOrderCartList = !openOrderCartList">
 			<view class="cart_pop" @click.stop="openOrderCartList = openOrderCartList">
 				<view class="top_title">
 					<view class="tit"> 购物车 </view>
-					<view class="clear" @click.stop="clearCardOrder()"> 
-					<image class="clear_icon" src="../../static/clear.png" mode=""></image> 
-						<text class="clear-des">清空 </text>	
+					<view class="clear" @click.stop="clearCardOrder()">
+					<image class="clear_icon" src="../../static/clear.png" mode=""></image>
+						<text class="clear-des">清空 </text>
 					</view>
 				</view>
 				<scroll-view class="card_order_list" scroll-y="true" scroll-top="40rpx">

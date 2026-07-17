@@ -31,9 +31,9 @@
 					查看订单
 				</view>
 			</view>
-			
+
 		</view>
-	</view>	
+	</view>
 </template>
 <script>
 	import {mapState, mapMutations, mapActions} from 'vuex'
@@ -124,7 +124,7 @@
 					color: #333333;
 				}
 			}
-			
+
 			.btns {
 				width: 750rpx;
 				display: flex;
@@ -137,15 +137,15 @@
 					width: 200rpx;
 					line-height: 72rpx;
 					margin-top: 20rpx;
-					background: #ffc200;
+					background: #16a36a;
 					border-radius: 36rpx;
           &+ .go_dish {
             margin-left: 40rpx;
           }
 				}
 			}
-			
+
 		}
 	}
 </style>
- 
+
