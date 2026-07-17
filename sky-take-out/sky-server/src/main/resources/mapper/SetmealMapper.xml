@@ -52,7 +52,7 @@
     </delete>
 
     <select id="list" parameterType="Setmeal" resultType="Setmeal">
-        select * from setmeal
+        select * from sky_take_out.setmeal
         <where>
             <if test="name != null">
                 and name like concat('%',#{name},'%')
@@ -67,7 +67,7 @@
     </select>
 
     <select id="countByMap" resultType="java.lang.Integer">
-        select count(id) from sky_take_out.orders
+        select count(id) from sky_take_out.setmeal
         <where>
             <if test="status != null">
                 and status = #{status}

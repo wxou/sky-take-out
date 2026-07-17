@@ -3,7 +3,7 @@
 <mapper namespace="com.sky.mapper.AddressBookMapper">
 
     <select id="list" parameterType="AddressBook" resultType="AddressBook">
-        select * from sky_take_out.address_book
+        select * from address_book
         <where>
             <if test="userId != null">
                 and user_id = #{userId}
@@ -18,7 +18,7 @@
     </select>
 
     <update id="update" parameterType="addressBook">
-        update sky_take_out.address_book
+        update address_book
         <set>
             <if test="consignee != null">
                 consignee = #{consignee},
@@ -32,14 +32,29 @@
             <if test="detail != null">
                 detail = #{detail},
             </if>
+            <if test="provinceCode != null">
+                province_code = #{provinceCode},
+            </if>
+            <if test="provinceName != null">
+                province_name = #{provinceName},
+            </if>
+            <if test="cityCode != null">
+                city_code = #{cityCode},
+            </if>
+            <if test="cityName != null">
+                city_name = #{cityName},
+            </if>
+            <if test="districtCode != null">
+                district_code = #{districtCode},
+            </if>
+            <if test="districtName != null">
+                district_name = #{districtName},
+            </if>
             <if test="label != null">
                 label = #{label},
             </if>
-            <if test="isDefault != null">
-                is_default = #{isDefault},
-            </if>
         </set>
-        where id = #{id}
+        where id = #{id} and user_id = #{userId}
     </update>
 
 </mapper>

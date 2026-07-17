@@ -2,18 +2,18 @@ package com.sky.aspect;
 
 import com.sky.annotation.AutoFill;
 import com.sky.constant.AutoFillConstant;
+import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.enumeration.OperationType;
+import com.sky.exception.AutoFillException;
 import org.aspectj.lang.reflect.MethodSignature;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 
@@ -44,18 +44,25 @@ public class AutoFillAspect {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature(); //方法签名对象
         AutoFill autoFill = signature.getMethod().getAnnotation(AutoFill.class); //获得方法上的注解对象
         OperationType operationType = autoFill.value(); //获得数据库操作类型
+        String methodName = signature.getDeclaringTypeName() + "." + signature.getName();
 
         //获取到当前被拦截的方法的参数 -- 实体参数
         Object[] args = joinPoint.getArgs();
         if(args == null || args.length == 0){
-            return;
+            failAutoFill(methodName, null, operationType, null, "Mapper方法缺少实体参数", null);
         }
 
         Object entity = args[0];
+        if(entity == null){
+            failAutoFill(methodName, null, operationType, null, "Mapper方法实体参数为空", null);
+        }
 
         //准备赋值的数据
         LocalDateTime now = LocalDateTime.now();
         Long currentId = BaseContext.getCurrentId();
+        if(currentId == null){
+            failAutoFill(methodName, entity, operationType, null, "当前登录用户上下文为空", null);
+        }
 
         //根据当前不同的操作类型,为对应的属性通过反射来赋值
         if(operationType == OperationType.INSERT){
@@ -72,7 +79,7 @@ public class AutoFillAspect {
                 setUpdateTime.invoke(entity,now);
                 setUpdateUser.invoke(entity,currentId);
             } catch (Exception e) {
-                e.printStackTrace();
+                failAutoFill(methodName, entity, operationType, currentId, "INSERT公共字段反射赋值失败", e);
             }
 
         } else if (operationType == OperationType.UPDATE) {
@@ -85,9 +92,16 @@ public class AutoFillAspect {
                 setUpdateTime.invoke(entity,now);
                 setUpdateUser.invoke(entity,currentId);
             } catch (Exception e) {
-                e.printStackTrace();
+                failAutoFill(methodName, entity, operationType, currentId, "UPDATE公共字段反射赋值失败", e);
             }
         }
+    }
+
+    private void failAutoFill(String methodName, Object entity, OperationType operationType, Long currentId, String reason, Exception e) {
+        String entityType = entity == null ? "null" : entity.getClass().getName();
+        log.error("公共字段自动填充失败: method={}, entityType={}, operationType={}, currentId={}, reason={}",
+                methodName, entityType, operationType, currentId, reason, e);
+        throw new AutoFillException(MessageConstant.AUTO_FILL_FAILED);
     }
 
 }

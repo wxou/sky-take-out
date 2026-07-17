@@ -15,6 +15,7 @@ public class MessageConstant {
     public static final String CATEGORY_BE_RELATED_BY_DISH = "当前分类关联了菜品,不能删除";
     public static final String SHOPPING_CART_IS_NULL = "购物车数据为空，不能下单";
     public static final String ADDRESS_BOOK_IS_NULL = "用户地址为空，不能下单";
+    public static final String ADDRESS_BOOK_NOT_FOUND = "地址不存在";
     public static final String LOGIN_FAILED = "登录失败";
     public static final String UPLOAD_FAILED = "文件上传失败";
     public static final String SETMEAL_ENABLE_FAILED = "套餐内包含未启售菜品，无法启售";
@@ -24,6 +25,10 @@ public class MessageConstant {
     public static final String DISH_BE_RELATED_BY_SETMEAL = "当前菜品关联了套餐,不能删除";
     public static final String ORDER_STATUS_ERROR = "订单状态错误";
     public static final String ORDER_NOT_FOUND = "订单不存在";
+    public static final String ORDER_REQUEST_ID_REQUIRED = "下单请求标识不能为空";
     public static final String NO_PERMISSION = "权限不足";
+    public static final String AUTO_FILL_FAILED = "公共字段自动填充失败";
+    public static final String SHOP_CLOSED = "店铺已打烊，暂不支持该操作";
+    public static final String SHOP_STATUS_INVALID = "营业状态参数错误";
 
 }

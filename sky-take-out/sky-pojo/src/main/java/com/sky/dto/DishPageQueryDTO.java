@@ -2,21 +2,25 @@ package com.sky.dto;
 
 import lombok.Data;
 
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 @Data
 public class DishPageQueryDTO implements Serializable {
 
-    private int page;
+    @NotNull(message = "页码不能为空")
+    @Min(value = 1, message = "页码最小为1")
+    private Integer page;
 
-    private int pageSize;
+    @NotNull(message = "每页记录数不能为空")
+    @Min(value = 1, message = "每页记录数最小为1")
+    private Integer pageSize;
 
     private String name;
 
-    //分类id
     private Integer categoryId;
 
-    //状态 0表示禁用 1表示启用
     private Integer status;
 
 }

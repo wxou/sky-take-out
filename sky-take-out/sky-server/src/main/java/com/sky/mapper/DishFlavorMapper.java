@@ -24,7 +24,7 @@ public interface DishFlavorMapper {
      * @param dishId
      * @return
      */
-    @Delete("delete from sky_take_out.setmeal_dish where dish_id = #{dishId}")
+    @Delete("delete from setmeal_dish where dish_id = #{dishId}")
     void deleteByDishId(Long dishId);
 
     /**
@@ -39,6 +39,6 @@ public interface DishFlavorMapper {
      * @param dishId
      * @return
      */
-    @Select("select * from sky_take_out.dish_flavor where dish_id = #{dishId}")
+    @Select("select * from dish_flavor where dish_id = #{dishId}")
     List<DishFlavor> getByDishId(Long dishId);
 }

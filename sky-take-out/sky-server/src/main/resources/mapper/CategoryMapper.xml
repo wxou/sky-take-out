@@ -3,7 +3,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.sky.mapper.CategoryMapper">
     <select id="pageQuery" resultType="com.sky.entity.Category">
-        select * from sky_take_out.category
+        select * from category
         <where>
             <if test="name != null and name != ''">
                 and name like concat('%',#{name},'%')
@@ -16,7 +16,7 @@
     </select>
 
     <update id="update">
-        update sky_take_out.category
+        update category
         <set>
             <if test="name != null">name = #{name},</if>
             <if test="type != null">type = #{type},</if>
@@ -31,7 +31,7 @@
     </update>
 
     <select id="list" resultType="com.sky.entity.Category">
-        select * from sky_take_out.category
+        select * from category
         where status = 1
         <if test="type != null">
             and type = #{type}

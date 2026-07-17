@@ -11,11 +11,13 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -26,6 +28,7 @@ import java.time.LocalDateTime;
 @RequestMapping("/admin/report")
 @Api(tags = "数据统计相关接口")
 @Slf4j
+@Validated
 public class ReportController {
 
     @Autowired
@@ -40,8 +43,8 @@ public class ReportController {
     @GetMapping("/turnoverStatistics")
     @ApiOperation("营业额统计")
     public Result<TurnoverReportVO> turnoverStatistics(
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "开始日期不能为空") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "结束日期不能为空") LocalDate end){
         log.info("营业额数据统计：{}到{}", begin, end);
         return Result.success(reportService.getTurnoverStatistics(begin, end));
     }
@@ -56,8 +59,8 @@ public class ReportController {
     @GetMapping("/userStatistics")
     @ApiOperation("用户统计")
     public Result<UserReportVO> userStatistics(
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "开始日期不能为空") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "结束日期不能为空") LocalDate end){
         log.info("用户数据统计：{}到{}", begin, end);
         return Result.success(reportService.getUserStatistics(begin, end));
     }
@@ -72,8 +75,8 @@ public class ReportController {
     @GetMapping("/ordersStatistics")
     @ApiOperation("订单统计")
     public Result<OrderReportVO> OrdersStatistics(
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "开始日期不能为空") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "结束日期不能为空") LocalDate end){
         log.info("订单数据统计：{}到{}", begin, end);
         return Result.success(reportService.getOrdersStatistics(begin, end));
     }
@@ -88,8 +91,8 @@ public class ReportController {
     @GetMapping("/top10")
     @ApiOperation("销量top10")
     public Result<SalesTop10ReportVO> top10(
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "开始日期不能为空") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") @NotNull(message = "结束日期不能为空") LocalDate end){
     	log.info("销量top10统计: {},{}", begin, end);
     	return Result.success(reportService.getSalesTop10(begin, end));
     }

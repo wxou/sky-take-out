@@ -22092,7 +22092,7 @@ var _default = {
     },
     // 支付下单
     payOrderHandle: function payOrderHandle() {var _params,_this7 = this;
-      this.isHandlePy = true;
+      if (this.isHandlePy) return false;
 
       if (!this.address) {
         uni.showToast({
@@ -22101,11 +22101,18 @@ var _default = {
 
         return false;
       }
+
+      // 当前仓库仅保留微信小程序编译产物。失败重试时复用标识，成功后清除。
+      if (!this.submitRequestId) {
+        this.submitRequestId = 'wx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
+      }
+      this.isHandlePy = true;
       var num = null;
       var status = null;
 
       // this.tablewareData==='无需餐具'?0:Number(this.tablewareData)
       var params = (_params = {
+        requestId: this.submitRequestId,
         payMethod: 1,
         addressBookId: this.addressBookId,
         remark: this.remark,
@@ -22123,6 +22130,7 @@ var _default = {
       (0, _api.submitOrderSubmit)(params).then(function (res) {
         if (res.code === 1) {
           _this7.isHandlePy = false;
+          _this7.submitRequestId = null;
           _this7.setOrderData(res.data);
           _this7.setRemark('');
           console.log(res.data);
@@ -22130,11 +22138,18 @@ var _default = {
             url: '/pages/pay/index?orderId=' + res.data.id });
 
         } else {
+          _this7.isHandlePy = false;
           uni.showToast({
             title: res.msg || '操作失败',
             icon: 'none' });
 
         }
+      }).catch(function (err) {
+        _this7.isHandlePy = false;
+        uni.showToast({
+          title: err && (err.msg || err.data && err.data.msg) || '网络异常，请重试',
+          icon: 'none' });
+
       });
     },
     // 拨打电话

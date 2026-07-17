@@ -8,8 +8,11 @@ import com.sky.entity.Employee;
 import com.sky.enumeration.OperationType;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
+
+import java.time.LocalDateTime;
 
 @Mapper
 public interface EmployeeMapper {
@@ -19,7 +22,7 @@ public interface EmployeeMapper {
      * @param username
      * @return
      */
-    @Select("select * from sky_take_out.employee where username = #{username}")
+    @Select("select * from employee where username = #{username}")
     Employee getByUsername(String username);
 
     /**
@@ -27,7 +30,7 @@ public interface EmployeeMapper {
      * @param employee
      */
     @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into sky_take_out.employee (name, username, password, phone, sex, id_number, create_time, update_time, create_user, update_user, status) " +
+    @Insert("insert into employee (name, username, password, phone, sex, id_number, create_time, update_time, create_user, update_user, status) " +
             "values (#{name}, #{username}, #{password}, #{phone}, #{sex}, #{idNumber}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser}, #{status})")
     void insert(Employee employee);
 
@@ -50,7 +53,7 @@ public interface EmployeeMapper {
      * @param id
      * @return
      */
-    @Select("select * from sky_take_out.employee where id = #{id}")
+    @Select("select * from employee where id = #{id}")
     Employee getById(Long id);
 
     /**
@@ -58,6 +61,12 @@ public interface EmployeeMapper {
      * @param employeeEditPasswordDTO
      */
     @AutoFill(value = OperationType.UPDATE)
-    //@Update("update sky_take_out.employee set password = #{newPassword} where id = #{empId} ")
+    //@Update("update employee set password = #{newPassword} where id = #{empId} ")
     void updatePassword(EmployeeEditPasswordDTO employeeEditPasswordDTO);
+
+    @Update("update employee set password = #{password}, update_time = #{updateTime}, " +
+            "update_user = #{employeeId} where id = #{employeeId}")
+    int updatePasswordHash(@Param("employeeId") Long employeeId,
+                           @Param("password") String password,
+                           @Param("updateTime") LocalDateTime updateTime);
 }

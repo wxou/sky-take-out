@@ -13,8 +13,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 import java.util.List;
 import java.util.Set;
 
@@ -25,6 +29,7 @@ import java.util.Set;
 @RequestMapping("/admin/dish")
 @Slf4j
 @Api(tags = "菜品相关接口")
+@Validated
 public class DishController {
 
     @Autowired
@@ -40,7 +45,7 @@ public class DishController {
     @PostMapping
     @ApiOperation(value = "新增菜品")
     @CacheEvict(cacheNames = "dishCache",key = "#dishDTO.categoryId")
-    public Result save(@RequestBody DishDTO dishDTO){
+    public Result save(@RequestBody @Valid DishDTO dishDTO){
         log.info("新增菜品：{}",dishDTO);
         dishService.saveWithFlavor(dishDTO);
 
@@ -54,7 +59,7 @@ public class DishController {
      */
     @GetMapping("/page")
     @ApiOperation(value = "菜品分页查询")
-    public Result<PageResult> page(DishPageQueryDTO dishPageQueryDTO){
+    public Result<PageResult> page(@Valid DishPageQueryDTO dishPageQueryDTO){
         log.info("菜品分页查询: {}", dishPageQueryDTO);
         PageResult pageResult =dishService.pageQuery(dishPageQueryDTO);
         return Result.success(pageResult);
@@ -68,7 +73,7 @@ public class DishController {
     @DeleteMapping
     @ApiOperation(value = "批量删除菜品")
     @CacheEvict(cacheNames = "dishCache",allEntries = true)
-    public Result delete(@RequestParam List<Long> ids){
+    public Result delete(@RequestParam @NotEmpty(message = "菜品ID不能为空") List<Long> ids){
         log.info("删除菜品：{}", ids);
         dishService.deleteBatch(ids);
 
@@ -84,7 +89,7 @@ public class DishController {
      */
     @GetMapping("/{id}")
     @ApiOperation(value = "根据id查询菜品和对应的口味")
-    public Result<DishVO> getById(@PathVariable Long id){
+    public Result<DishVO> getById(@PathVariable @NotNull(message = "菜品ID不能为空") Long id){
         log.info("根据id查询菜品信息：{}", id);
         DishVO dishVO = dishService.getByIdWithFlavor(id);
         return Result.success(dishVO);
@@ -98,7 +103,7 @@ public class DishController {
     @PutMapping
     @ApiOperation(value = "修改菜品")
     @CacheEvict(cacheNames = "dishCache",allEntries = true)
-    public Result update(@RequestBody DishDTO dishDTO){
+    public Result update(@RequestBody @Valid DishDTO dishDTO){
         log.info("编辑菜品：{}",dishDTO);
         dishService.updateWithFlavor(dishDTO);
 
@@ -112,7 +117,7 @@ public class DishController {
     //根据分类id查询菜品
     @GetMapping("/list")
     @ApiOperation(value = "根据分类id查询菜品")
-    public Result<List<Dish>> list(Long categoryId){
+    public Result<List<Dish>> list(@RequestParam(required = false) Long categoryId){
         log.info("根据分类id查询菜品：{}", categoryId);
         List<Dish> list = dishService.listByCategoryId(categoryId);
         return Result.success(list);
@@ -124,7 +129,7 @@ public class DishController {
     @PostMapping("/status/{status}")
     @ApiOperation(value = "菜品起售、停售")
     @CacheEvict(cacheNames = "dishCache",allEntries = true)
-    public Result startOrStop(@PathVariable Integer status, Long id){
+    public Result startOrStop(@PathVariable @NotNull(message = "状态不能为空") Integer status, @RequestParam @NotNull(message = "菜品ID不能为空") Long id){
         log.info("菜品起售,停售：{}", status, id);
         dishService.startOrStop(status, id);
 

@@ -42,6 +42,8 @@ public interface OrderService {
      */
     OrderVO getOrderDetail(String id);
 
+    OrderVO getUserOrderDetail(String id);
+
     /**
      * 取消订单
      * @param id

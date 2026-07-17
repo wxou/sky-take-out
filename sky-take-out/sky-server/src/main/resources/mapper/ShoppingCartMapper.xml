@@ -4,7 +4,7 @@
 <mapper namespace="com.sky.mapper.ShoppingCartMapper">
 
     <select id="list" resultType="com.sky.entity.ShoppingCart">
-        select * from sky_take_out.shopping_cart
+        select * from shopping_cart
         <where>
             <if test="userId != null">
                 and user_id = #{userId}
@@ -22,7 +22,7 @@
     </select>
 
     <delete id="delete">
-        delete from sky_take_out.shopping_cart
+        delete from shopping_cart
         <where>
             <if test="userId != null">
                 and user_id = #{userId}
@@ -40,7 +40,7 @@
     </delete>
 
     <insert id="insertBatch">
-        insert into sky_take_out.shopping_cart (name, image, dish_id, setmeal_id, dish_flavor, number, amount, create_time, user_id) values
+        insert into shopping_cart (name, image, dish_id, setmeal_id, dish_flavor, number, amount, create_time, user_id) values
         <foreach collection="shoppingCartList" item="item" separator=",">
             (#{item.name}, #{item.image}, #{item.dishId}, #{item.setmealId}, #{item.dishFlavor}, #{item.number}, #{item.amount}, #{item.createTime}, #{item.userId})
         </foreach>

@@ -42,11 +42,14 @@ public class Orders implements Serializable {
     //订单号
     private String number;
 
-    //订单状态 1待付款 2待接单 3已接单 4派送中 5已完成 6已取消 7退款
+    //订单状态 1待付款 2待接单 3已接单 4派送中 5已完成 6已取消
     private Integer status;
 
     //下单用户id
     private Long userId;
+
+    //客户端生成的下单幂等标识，同一用户内唯一
+    private String requestId;
 
     //地址id
     private Long addressBookId;

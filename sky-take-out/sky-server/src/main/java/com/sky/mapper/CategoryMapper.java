@@ -18,7 +18,7 @@ public interface CategoryMapper {
      * @param category
      */
     @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into sky_take_out.category (type, name, sort, create_time, update_time, create_user, update_user, status) " +
+    @Insert("insert into category (type, name, sort, create_time, update_time, create_user, update_user, status) " +
     "values (#{type},#{name},#{sort},#{createTime},#{updateTime},#{createUser},#{updateUser},#{status})")
     void insert(Category category);
 
@@ -33,7 +33,7 @@ public interface CategoryMapper {
      * 根据id删除分类数据
      * @param id
      */
-    @Delete("delete from sky_take_out.category where id = #{id}")
+    @Delete("delete from category where id = #{id}")
     void deleteById(Integer id);
 
     /**

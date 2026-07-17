@@ -8,6 +8,7 @@ import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public interface DishMapper {
      * @param id
      * @return
      */
-    @Select("select count(id) from sky_take_out.dish where category_id = #{categoryId}")
+    @Select("select count(id) from dish where category_id = #{categoryId}")
     Integer countByCategoryId(Integer id);
 
     /**
@@ -42,21 +43,21 @@ public interface DishMapper {
      * @param id
      * @return
      */
-    @Select("select * from sky_take_out.dish where id = #{id}")
+    @Select("select * from dish where id = #{id}")
     Dish getById(Long id);
 
     /**
      * 根据id删除菜品数据
      * @param id
      */
-    @Delete("delete from sky_take_out.dish where id = #{id}")
+    @Delete("delete from dish where id = #{id}")
     void deleteById(Long id);
 
     /**
      * 批量删除菜品数据
      * @param ids
      */
-    void deleteByIds(List<Long> ids);
+    void deleteByIds(@Param("ids") List<Long> ids);
 
     /**
      * 修改菜品数据
@@ -70,7 +71,7 @@ public interface DishMapper {
      * @param categoryId
      * @return
      */
-    @Select("select * from sky_take_out.dish where category_id = #{categoryId}")
+    @Select("select * from dish where category_id = #{categoryId}")
     List<Dish> listByCategoryId(Long categoryId);
 
     /**

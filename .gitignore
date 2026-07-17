@@ -26,6 +26,7 @@ Thumbs.db
 # --- Local env / secrets ---
 .env
 .env.*
+!.env.example
 *.local
 
 # Spring Boot local profiles (may contain secrets)

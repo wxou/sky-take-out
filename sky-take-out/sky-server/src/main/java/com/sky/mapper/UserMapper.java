@@ -19,7 +19,7 @@ public interface UserMapper {
      * @param openid
      * @return
      */
-    @Select("select * from sky_take_out.user where openid = #{openid}")
+    @Select("select * from `user` where openid = #{openid}")
     User getByOpenid(String openid);
 
     /**
@@ -33,7 +33,7 @@ public interface UserMapper {
      * @param userId
      * @return
      */
-    @Select("select * from sky_take_out.user where id = #{id}")
+    @Select("select * from `user` where id = #{id}")
     User getById(Long userId);
 
     /**
@@ -43,9 +43,9 @@ public interface UserMapper {
      */
     Integer countByMap(Map map);
 
-    @Select("SELECT DATE(create_time) AS date, COUNT(id) AS count FROM sky_take_out.user WHERE create_time <= #{end} GROUP BY DATE(create_time) ORDER BY DATE(create_time)")
+    @Select("SELECT DATE(create_time) AS date, COUNT(id) AS count FROM `user` WHERE create_time <= #{end} GROUP BY DATE(create_time) ORDER BY DATE(create_time)")
     List<Map<String, Object>> countTotalGroupByDate(@Param("end") LocalDateTime end);
 
-    @Select("SELECT DATE(create_time) AS date, COUNT(id) AS count FROM sky_take_out.user WHERE create_time >= #{begin} AND create_time <= #{end} GROUP BY DATE(create_time) ORDER BY DATE(create_time)")
+    @Select("SELECT DATE(create_time) AS date, COUNT(id) AS count FROM `user` WHERE create_time >= #{begin} AND create_time <= #{end} GROUP BY DATE(create_time) ORDER BY DATE(create_time)")
     List<Map<String, Object>> countNewGroupByDate(@Param("begin") LocalDateTime begin, @Param("end") LocalDateTime end);
 }

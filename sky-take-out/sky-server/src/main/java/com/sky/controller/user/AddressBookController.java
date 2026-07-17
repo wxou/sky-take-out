@@ -7,12 +7,17 @@ import com.sky.service.AddressBookService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 import java.util.List;
 
 @RestController
 @RequestMapping("/user/addressBook")
 @Api(tags = "C端地址簿接口")
+@Validated
 public class AddressBookController {
 
     @Autowired
@@ -40,14 +45,14 @@ public class AddressBookController {
      */
     @PostMapping
     @ApiOperation("新增地址")
-    public Result save(@RequestBody AddressBook addressBook) {
+    public Result save(@RequestBody @Valid AddressBook addressBook) {
         addressBookService.save(addressBook);
         return Result.success();
     }
 
     @GetMapping("/{id}")
     @ApiOperation("根据id查询地址")
-    public Result<AddressBook> getById(@PathVariable Long id) {
+    public Result<AddressBook> getById(@PathVariable @NotNull(message = "地址ID不能为空") Long id) {
         AddressBook addressBook = addressBookService.getById(id);
         return Result.success(addressBook);
     }
@@ -60,7 +65,7 @@ public class AddressBookController {
      */
     @PutMapping
     @ApiOperation("根据id修改地址")
-    public Result update(@RequestBody AddressBook addressBook) {
+    public Result update(@RequestBody @Valid AddressBook addressBook) {
         addressBookService.update(addressBook);
         return Result.success();
     }
@@ -73,7 +78,7 @@ public class AddressBookController {
      */
     @PutMapping("/default")
     @ApiOperation("设置默认地址")
-    public Result setDefault(@RequestBody AddressBook addressBook) {
+    public Result setDefault(@RequestBody @Valid AddressBook addressBook) {
         addressBookService.setDefault(addressBook);
         return Result.success();
     }
@@ -86,7 +91,7 @@ public class AddressBookController {
      */
     @DeleteMapping
     @ApiOperation("根据id删除地址")
-    public Result deleteById(Long id) {
+    public Result deleteById(@RequestParam @NotNull(message = "地址ID不能为空") Long id) {
         addressBookService.deleteById(id);
         return Result.success();
     }

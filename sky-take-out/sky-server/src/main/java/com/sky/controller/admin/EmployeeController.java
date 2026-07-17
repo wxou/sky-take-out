@@ -18,8 +18,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,6 +33,7 @@ import java.util.Map;
 @RequestMapping("/admin/employee")
 @Slf4j
 @Api(tags = "员工相关接口")
+@Validated
 public class EmployeeController {
 
     @Autowired
@@ -44,8 +48,8 @@ public class EmployeeController {
      */
     @PostMapping("/login")
     @ApiOperation(value = "员工登录")
-    public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
-        log.info("员工登录：{}", employeeLoginDTO);
+    public Result<EmployeeLoginVO> login(@RequestBody @Valid EmployeeLoginDTO employeeLoginDTO) {
+        log.info("员工登录，用户名：{}", employeeLoginDTO.getUsername());
 
         EmployeeLoginVO employeeLoginVO = employeeService.login(employeeLoginDTO);
 
@@ -72,7 +76,7 @@ public class EmployeeController {
     @PostMapping
     @ApiOperation(value = "新增员工")
     @RequireRole(RoleType.ADMIN)
-    public Result save(@RequestBody EmployeeDTO employeeDTO){
+    public Result save(@RequestBody @Valid EmployeeDTO employeeDTO){
         log.info("新增员工：{}",employeeDTO);
         employeeService.save(employeeDTO);
         return Result.success();
@@ -85,7 +89,7 @@ public class EmployeeController {
      */
     @GetMapping("/page")
     @ApiOperation(value = "员工分页查询")
-    public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO){
+    public Result<PageResult> page(@Valid EmployeePageQueryDTO employeePageQueryDTO){
         log.info("员工分页查询：{}",employeePageQueryDTO);
         PageResult pageResult =employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
@@ -100,7 +104,7 @@ public class EmployeeController {
     @PostMapping("/status/{status}")
     @ApiOperation(value = "启用禁用员工账号")
     @RequireRole(RoleType.ADMIN)
-    public Result startOrStop(@PathVariable Integer status,Long id){
+    public Result startOrStop(@PathVariable @NotNull(message = "状态不能为空") Integer status, @RequestParam @NotNull(message = "员工ID不能为空") Long id){
         log.info("启用禁用员工账号：{}，{}",status,id);
         employeeService.startOrStop(status,id);
         return Result.success();
@@ -113,7 +117,7 @@ public class EmployeeController {
      */
     @GetMapping("/{id}")
     @ApiOperation(value = "根据id查询员工信息")
-    public Result<Employee> getById(@PathVariable Long id){
+    public Result<Employee> getById(@PathVariable @NotNull(message = "员工ID不能为空") Long id){
         log.info("根据id查询员工信息：{}",id);
         Employee employee = employeeService.getById(id);
         return Result.success(employee);
@@ -127,7 +131,7 @@ public class EmployeeController {
     @PutMapping
     @ApiOperation(value = "编辑员工信息")
     @RequireRole(RoleType.ADMIN)
-    public Result update(@RequestBody EmployeeDTO employeeDTO){
+    public Result update(@RequestBody @Valid EmployeeDTO employeeDTO){
         log.info("编辑员工信息：{}",employeeDTO);
         employeeService.update(employeeDTO);
         return Result.success();
@@ -139,8 +143,8 @@ public class EmployeeController {
      */
     @PutMapping("/editPassword")
     @ApiOperation(value = "修改密码")
-    public Result updatePassword(@RequestBody EmployeeEditPasswordDTO employeeEditPasswordDTO){
-        log.info("员工修改密码：{}",employeeEditPasswordDTO);
+    public Result updatePassword(@RequestBody @Valid EmployeeEditPasswordDTO employeeEditPasswordDTO){
+        log.info("员工修改密码，员工ID：{}", employeeEditPasswordDTO.getEmpId());
         employeeService.updatePassword(employeeEditPasswordDTO);
         return Result.success();
     }

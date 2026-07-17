@@ -3,7 +3,7 @@ server:
 
 spring:
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   main:
     allow-circular-references: true
   datasource:
@@ -17,6 +17,12 @@ spring:
     port: ${sky.redis.port}
     password: ${sky.redis.password}
     database: ${sky.redis.database}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
 
 mybatis:
   #mapper配置文件
@@ -37,11 +43,11 @@ logging:
 sky:
   jwt:
     # 设置jwt签名加密时使用的秘钥
-    admin-secret-key:  skyTakeOutAdminSecretKey2024Secure
+    admin-secret-key: ${SKY_ADMIN_JWT_SECRET:local-dev-admin-secret-key-change-before-production}
     admin-ttl: 7200000
     admin-token-name: token
 
-    user-secret-key: skyTakeOutUserSecretKey2024SecureAbcd
+    user-secret-key: ${SKY_USER_JWT_SECRET:local-dev-user-secret-key-change-before-production}
     user-ttl: 7200000
     user-token-name: authentication
   alioss:

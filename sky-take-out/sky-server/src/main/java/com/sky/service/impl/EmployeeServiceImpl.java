@@ -24,10 +24,12 @@ import com.sky.vo.EmployeeLoginVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +43,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Autowired
     private JwtProperties jwtProperties;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     /**
      * 员工登录
@@ -61,10 +66,8 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw new AccountNotFoundException(MessageConstant.ACCOUNT_NOT_FOUND);
         }
 
-        //密码比对
-        //对前端传递过来的明文密码进行md5加密
-        password = DigestUtils.md5DigestAsHex(password.getBytes());
-        if (!password.equals(employee.getPassword())) {
+        // BCrypt 为当前格式；旧的 MD5 仅用于兼容迁移。
+        if (!matchesPassword(password, employee.getPassword())) {
             //密码错误
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }
@@ -72,6 +75,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (employee.getStatus() == StatusConstant.DISABLE) {
             //账号被锁定
             throw new AccountLockedException(MessageConstant.ACCOUNT_LOCKED);
+        }
+
+        if (isLegacyMd5(employee.getPassword())) {
+            employeeMapper.updatePasswordHash(employee.getId(), passwordEncoder.encode(password), LocalDateTime.now());
         }
 
         //登录成功后，生成jwt令牌
@@ -109,7 +116,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setStatus(StatusConstant.ENABLE);
 
         //设置默认密码,123456
-        employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
+        employee.setPassword(passwordEncoder.encode(PasswordConstant.DEFAULT_PASSWORD));
 
         //设置当前记录的创建时间和修改时间
 //        employee.setCreateTime(LocalDateTime.now());
@@ -189,22 +196,37 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void updatePassword(@RequestBody EmployeeEditPasswordDTO employeeEditPasswordDTO) {
         employeeEditPasswordDTO.setEmpId(BaseContext.getCurrentId());
-        //旧密码加密
-        String oldPassword = DigestUtils.md5DigestAsHex(employeeEditPasswordDTO.getOldPassword().getBytes());
-        employeeEditPasswordDTO.setOldPassword(oldPassword);
         //旧密码查询是否正确
         Employee employee = employeeMapper.getById(employeeEditPasswordDTO.getEmpId());
-        if (!oldPassword.equals(employee.getPassword())){
+        if (employee == null || !matchesPassword(employeeEditPasswordDTO.getOldPassword(), employee.getPassword())){
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }
-        //新密码加密
-        String newPassword = DigestUtils.md5DigestAsHex(employeeEditPasswordDTO.getNewPassword().getBytes());
-        employeeEditPasswordDTO.setNewPassword(newPassword);
+        employeeEditPasswordDTO.setNewPassword(passwordEncoder.encode(employeeEditPasswordDTO.getNewPassword()));
 
         employeeEditPasswordDTO.setUpdateTime(LocalDateTime.now());
         employeeEditPasswordDTO.setUpdateUser(BaseContext.getCurrentId());
 
         employeeMapper.updatePassword(employeeEditPasswordDTO);
+    }
+
+    private boolean matchesPassword(String rawPassword, String storedPassword) {
+        if (rawPassword == null || storedPassword == null) {
+            return false;
+        }
+        if (storedPassword.startsWith("$2a$")
+                || storedPassword.startsWith("$2b$")
+                || storedPassword.startsWith("$2y$")) {
+            return passwordEncoder.matches(rawPassword, storedPassword);
+        }
+        if (isLegacyMd5(storedPassword)) {
+            String digest = DigestUtils.md5DigestAsHex(rawPassword.getBytes(StandardCharsets.UTF_8));
+            return digest.equalsIgnoreCase(storedPassword);
+        }
+        return false;
+    }
+
+    private boolean isLegacyMd5(String password) {
+        return password != null && password.matches("(?i)^[0-9a-f]{32}$");
     }
 
 }

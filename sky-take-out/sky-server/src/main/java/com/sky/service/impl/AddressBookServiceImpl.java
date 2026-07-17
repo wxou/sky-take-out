@@ -1,7 +1,9 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.entity.AddressBook;
+import com.sky.exception.AddressBookBusinessException;
 import com.sky.mapper.AddressBookMapper;
 import com.sky.service.AddressBookService;
 import lombok.extern.slf4j.Slf4j;
@@ -23,6 +25,7 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @return
      */
     public List<AddressBook> list(AddressBook addressBook) {
+        addressBook.setUserId(BaseContext.getCurrentId());
         return addressBookMapper.list(addressBook);
     }
 
@@ -44,7 +47,10 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @return
      */
     public AddressBook getById(Long id) {
-        AddressBook addressBook = addressBookMapper.getById(id);
+        AddressBook addressBook = addressBookMapper.getByIdAndUserId(id, BaseContext.getCurrentId());
+        if (addressBook == null) {
+            throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_NOT_FOUND);
+        }
         return addressBook;
     }
 
@@ -54,7 +60,8 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @param addressBook
      */
     public void update(AddressBook addressBook) {
-        addressBookMapper.update(addressBook);
+        addressBook.setUserId(BaseContext.getCurrentId());
+        ensureUpdated(addressBookMapper.update(addressBook));
     }
 
     /**
@@ -64,14 +71,17 @@ public class AddressBookServiceImpl implements AddressBookService {
      */
     @Transactional
     public void setDefault(AddressBook addressBook) {
-        //1、将当前用户的所有地址修改为非默认地址 update address_book set is_default = ? where user_id = ?
+        Long userId = BaseContext.getCurrentId();
+        if (addressBookMapper.getByIdAndUserId(addressBook.getId(), userId) == null) {
+            throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_NOT_FOUND);
+        }
+
+        // 先取消当前用户原有默认地址，再设置目标地址；两条 SQL 都限定当前用户。
         addressBook.setIsDefault(0);
-        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setUserId(userId);
         addressBookMapper.updateIsDefaultByUserId(addressBook);
 
-        //2、将当前地址改为默认地址 update address_book set is_default = ? where id = ?
-        addressBook.setIsDefault(1);
-        addressBookMapper.update(addressBook);
+        ensureUpdated(addressBookMapper.setDefaultByIdAndUserId(addressBook.getId(), userId));
     }
 
     /**
@@ -80,7 +90,12 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @param id
      */
     public void deleteById(Long id) {
-        addressBookMapper.deleteById(id);
+        ensureUpdated(addressBookMapper.deleteByIdAndUserId(id, BaseContext.getCurrentId()));
     }
 
+    private void ensureUpdated(int updatedRows) {
+        if (updatedRows == 0) {
+            throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_NOT_FOUND);
+        }
+    }
 }
