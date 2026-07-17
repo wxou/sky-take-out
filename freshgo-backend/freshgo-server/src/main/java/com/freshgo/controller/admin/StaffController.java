@@ -2,18 +2,18 @@ package com.freshgo.controller.admin;
 
 import com.freshgo.annotation.RequireRole;
 import com.freshgo.constant.JwtClaimsConstant;
-import com.freshgo.dto.EmployeeDTO;
-import com.freshgo.dto.EmployeeEditPasswordDTO;
-import com.freshgo.dto.EmployeeLoginDTO;
-import com.freshgo.dto.EmployeePageQueryDTO;
-import com.freshgo.entity.Employee;
+import com.freshgo.dto.StaffDTO;
+import com.freshgo.dto.StaffEditPasswordDTO;
+import com.freshgo.dto.StaffLoginDTO;
+import com.freshgo.dto.StaffPageQueryDTO;
+import com.freshgo.entity.Staff;
 import com.freshgo.enumeration.RoleType;
 import com.freshgo.properties.JwtProperties;
 import com.freshgo.result.PageResult;
 import com.freshgo.result.Result;
-import com.freshgo.service.EmployeeService;
+import com.freshgo.service.StaffService;
 import com.freshgo.utils.JwtUtil;
-import com.freshgo.vo.EmployeeLoginVO;
+import com.freshgo.vo.StaffLoginVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -34,10 +34,10 @@ import java.util.Map;
 @Slf4j
 @Api(tags = "员工相关接口")
 @Validated
-public class EmployeeController {
+public class StaffController {
 
     @Autowired
-    private EmployeeService employeeService;
+    private StaffService employeeService;
 
 
     /**
@@ -48,10 +48,10 @@ public class EmployeeController {
      */
     @PostMapping("/login")
     @ApiOperation(value = "员工登录")
-    public Result<EmployeeLoginVO> login(@RequestBody @Valid EmployeeLoginDTO employeeLoginDTO) {
+    public Result<StaffLoginVO> login(@RequestBody @Valid StaffLoginDTO employeeLoginDTO) {
         log.info("员工登录，用户名：{}", employeeLoginDTO.getUsername());
 
-        EmployeeLoginVO employeeLoginVO = employeeService.login(employeeLoginDTO);
+        StaffLoginVO employeeLoginVO = employeeService.login(employeeLoginDTO);
 
         return Result.success(employeeLoginVO);
     }
@@ -76,7 +76,7 @@ public class EmployeeController {
     @PostMapping
     @ApiOperation(value = "新增员工")
     @RequireRole(RoleType.ADMIN)
-    public Result save(@RequestBody @Valid EmployeeDTO employeeDTO){
+    public Result save(@RequestBody @Valid StaffDTO employeeDTO){
         log.info("新增员工：{}",employeeDTO);
         employeeService.save(employeeDTO);
         return Result.success();
@@ -89,7 +89,7 @@ public class EmployeeController {
      */
     @GetMapping("/page")
     @ApiOperation(value = "员工分页查询")
-    public Result<PageResult> page(@Valid EmployeePageQueryDTO employeePageQueryDTO){
+    public Result<PageResult> page(@Valid StaffPageQueryDTO employeePageQueryDTO){
         log.info("员工分页查询：{}",employeePageQueryDTO);
         PageResult pageResult =employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
@@ -117,9 +117,9 @@ public class EmployeeController {
      */
     @GetMapping("/{id}")
     @ApiOperation(value = "根据id查询员工信息")
-    public Result<Employee> getById(@PathVariable @NotNull(message = "员工ID不能为空") Long id){
+    public Result<Staff> getById(@PathVariable @NotNull(message = "员工ID不能为空") Long id){
         log.info("根据id查询员工信息：{}",id);
-        Employee employee = employeeService.getById(id);
+        Staff employee = employeeService.getById(id);
         return Result.success(employee);
     }
 
@@ -131,7 +131,7 @@ public class EmployeeController {
     @PutMapping
     @ApiOperation(value = "编辑员工信息")
     @RequireRole(RoleType.ADMIN)
-    public Result update(@RequestBody @Valid EmployeeDTO employeeDTO){
+    public Result update(@RequestBody @Valid StaffDTO employeeDTO){
         log.info("编辑员工信息：{}",employeeDTO);
         employeeService.update(employeeDTO);
         return Result.success();
@@ -143,7 +143,7 @@ public class EmployeeController {
      */
     @PutMapping("/editPassword")
     @ApiOperation(value = "修改密码")
-    public Result updatePassword(@RequestBody @Valid EmployeeEditPasswordDTO employeeEditPasswordDTO){
+    public Result updatePassword(@RequestBody @Valid StaffEditPasswordDTO employeeEditPasswordDTO){
         log.info("员工修改密码，员工ID：{}", employeeEditPasswordDTO.getEmpId());
         employeeService.updatePassword(employeeEditPasswordDTO);
         return Result.success();

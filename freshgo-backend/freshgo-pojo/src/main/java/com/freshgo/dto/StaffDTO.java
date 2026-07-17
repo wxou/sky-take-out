@@ -7,7 +7,7 @@ import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 
 @Data
-public class EmployeeDTO implements Serializable {
+public class StaffDTO implements Serializable {
 
     private Long id;
 

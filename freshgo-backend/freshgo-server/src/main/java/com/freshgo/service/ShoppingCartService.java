@@ -5,7 +5,7 @@ import com.freshgo.entity.ShoppingCart;
 
 import java.util.List;
 
-public interface ShoppingCardService {
+public interface ShoppingCartService {
 
     /**
      * 添加购物车

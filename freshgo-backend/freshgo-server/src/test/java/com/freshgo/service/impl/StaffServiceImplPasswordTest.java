@@ -1,9 +1,9 @@
 package com.freshgo.service.impl;
 
-import com.freshgo.dto.EmployeeDTO;
-import com.freshgo.dto.EmployeeLoginDTO;
-import com.freshgo.entity.Employee;
-import com.freshgo.mapper.EmployeeMapper;
+import com.freshgo.dto.StaffDTO;
+import com.freshgo.dto.StaffLoginDTO;
+import com.freshgo.entity.Staff;
+import com.freshgo.mapper.StaffMapper;
 import com.freshgo.properties.JwtProperties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,10 +25,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class EmployeeServiceImplPasswordTest {
+class StaffServiceImplPasswordTest {
 
     @Mock
-    private EmployeeMapper employeeMapper;
+    private StaffMapper employeeMapper;
 
     @Mock
     private JwtProperties jwtProperties;
@@ -37,12 +37,12 @@ class EmployeeServiceImplPasswordTest {
     private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(4);
 
     @InjectMocks
-    private EmployeeServiceImpl employeeService;
+    private StaffServiceImpl employeeService;
 
     @Test
     void legacyMd5ShouldUpgradeAfterSuccessfulLogin() {
         mockJwtProperties();
-        Employee employee = employee("e10adc3949ba59abbe56e057f20f883e");
+        Staff employee = employee("e10adc3949ba59abbe56e057f20f883e");
         when(employeeMapper.getByUsername("admin")).thenReturn(employee);
 
         employeeService.login(loginDTO());
@@ -55,7 +55,7 @@ class EmployeeServiceImplPasswordTest {
     @Test
     void bcryptLoginShouldNotRewritePassword() {
         mockJwtProperties();
-        Employee employee = employee(passwordEncoder.encode("123456"));
+        Staff employee = employee(passwordEncoder.encode("123456"));
         when(employeeMapper.getByUsername("admin")).thenReturn(employee);
 
         employeeService.login(loginDTO());
@@ -65,7 +65,7 @@ class EmployeeServiceImplPasswordTest {
 
     @Test
     void newEmployeeShouldUseBcrypt() {
-        EmployeeDTO dto = new EmployeeDTO();
+        StaffDTO dto = new StaffDTO();
         dto.setName("测试员工");
         dto.setUsername("tester");
         dto.setPhone("13800000000");
@@ -74,13 +74,13 @@ class EmployeeServiceImplPasswordTest {
 
         employeeService.save(dto);
 
-        ArgumentCaptor<Employee> captor = ArgumentCaptor.forClass(Employee.class);
+        ArgumentCaptor<Staff> captor = ArgumentCaptor.forClass(Staff.class);
         verify(employeeMapper).insert(captor.capture());
         assertTrue(passwordEncoder.matches("123456", captor.getValue().getPassword()));
     }
 
-    private EmployeeLoginDTO loginDTO() {
-        EmployeeLoginDTO dto = new EmployeeLoginDTO();
+    private StaffLoginDTO loginDTO() {
+        StaffLoginDTO dto = new StaffLoginDTO();
         dto.setUsername("admin");
         dto.setPassword("123456");
         return dto;
@@ -92,8 +92,8 @@ class EmployeeServiceImplPasswordTest {
         when(jwtProperties.getAdminTtl()).thenReturn(7_200_000L);
     }
 
-    private Employee employee(String password) {
-        return Employee.builder()
+    private Staff employee(String password) {
+        return Staff.builder()
                 .id(1L)
                 .name("管理员")
                 .username("admin")

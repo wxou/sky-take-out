@@ -7,7 +7,7 @@ import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 @Data
-public class EmployeePageQueryDTO implements Serializable {
+public class StaffPageQueryDTO implements Serializable {
 
     private String name;
 

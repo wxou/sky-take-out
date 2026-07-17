@@ -3,7 +3,7 @@ package com.freshgo.controller.user;
 import com.freshgo.dto.ShoppingCartDTO;
 import com.freshgo.entity.ShoppingCart;
 import com.freshgo.result.Result;
-import com.freshgo.service.ShoppingCardService;
+import com.freshgo.service.ShoppingCartService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -19,10 +19,10 @@ import java.util.List;
 @Slf4j
 @Api(tags = "C端-购物车相关接口")
 @Validated
-public class ShoppingCardController {
+public class ShoppingCartController {
 
     @Autowired
-    private ShoppingCardService shoppingCardService;
+    private ShoppingCartService shoppingCardService;
 
     @PostMapping("/add")
     @ApiOperation("添加购物车")

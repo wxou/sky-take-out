@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 @Data
 @ApiModel(description = "员工修改密码")
-public class EmployeeEditPasswordDTO {
+public class StaffEditPasswordDTO {
 
     @NotNull(message = "员工ID不能为空")
     private Long empId;

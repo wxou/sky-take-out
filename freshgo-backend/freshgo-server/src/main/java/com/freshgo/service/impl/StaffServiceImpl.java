@@ -7,20 +7,20 @@ import com.freshgo.constant.MessageConstant;
 import com.freshgo.constant.PasswordConstant;
 import com.freshgo.constant.StatusConstant;
 import com.freshgo.context.BaseContext;
-import com.freshgo.dto.EmployeeDTO;
-import com.freshgo.dto.EmployeeEditPasswordDTO;
-import com.freshgo.dto.EmployeeLoginDTO;
-import com.freshgo.dto.EmployeePageQueryDTO;
-import com.freshgo.entity.Employee;
+import com.freshgo.dto.StaffDTO;
+import com.freshgo.dto.StaffEditPasswordDTO;
+import com.freshgo.dto.StaffLoginDTO;
+import com.freshgo.dto.StaffPageQueryDTO;
+import com.freshgo.entity.Staff;
 import com.freshgo.exception.AccountLockedException;
 import com.freshgo.exception.AccountNotFoundException;
 import com.freshgo.exception.PasswordErrorException;
-import com.freshgo.mapper.EmployeeMapper;
+import com.freshgo.mapper.StaffMapper;
 import com.freshgo.properties.JwtProperties;
 import com.freshgo.result.PageResult;
-import com.freshgo.service.EmployeeService;
+import com.freshgo.service.StaffService;
 import com.freshgo.utils.JwtUtil;
-import com.freshgo.vo.EmployeeLoginVO;
+import com.freshgo.vo.StaffLoginVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
@@ -36,10 +36,10 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class EmployeeServiceImpl implements EmployeeService {
+public class StaffServiceImpl implements StaffService {
 
     @Autowired
-    private EmployeeMapper employeeMapper;
+    private StaffMapper employeeMapper;
 
     @Autowired
     private JwtProperties jwtProperties;
@@ -53,12 +53,12 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @param employeeLoginDTO
      * @return
      */
-    public EmployeeLoginVO login(EmployeeLoginDTO employeeLoginDTO) {
+    public StaffLoginVO login(StaffLoginDTO employeeLoginDTO) {
         String username = employeeLoginDTO.getUsername();
         String password = employeeLoginDTO.getPassword();
 
         //1、根据用户名查询数据库中的数据
-        Employee employee = employeeMapper.getByUsername(username);
+        Staff employee = employeeMapper.getByUsername(username);
 
         //2、处理各种异常情况（用户名不存在、密码不对、账号被锁定）
         if (employee == null) {
@@ -89,7 +89,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 jwtProperties.getAdminTtl(),
                 claims);
 
-        EmployeeLoginVO employeeLoginVO = EmployeeLoginVO.builder()
+        StaffLoginVO employeeLoginVO = StaffLoginVO.builder()
                 .id(employee.getId())
                 .userName(employee.getUsername())
                 .name(employee.getName())
@@ -106,8 +106,8 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @param employeeDTO
      */
     @Override
-    public void save(EmployeeDTO employeeDTO) {
-        Employee employee = new Employee();
+    public void save(StaffDTO employeeDTO) {
+        Staff employee = new Staff();
 
         //对象属性拷贝
         BeanUtils.copyProperties(employeeDTO, employee);
@@ -136,14 +136,14 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @return
      */
     @Override
-    public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
+    public PageResult pageQuery(StaffPageQueryDTO employeePageQueryDTO) {
         //开始分页查询
         PageHelper.startPage(employeePageQueryDTO.getPage(), employeePageQueryDTO.getPageSize());
 
-        Page<Employee> page = employeeMapper.pageQuery(employeePageQueryDTO);
+        Page<Staff> page = employeeMapper.pageQuery(employeePageQueryDTO);
 
         long total = page.getTotal();
-        List<Employee> records = page.getResult();
+        List<Staff> records = page.getResult();
 
         return new PageResult(total, records);
     }
@@ -156,7 +156,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void startOrStop(Integer status, Long id) {
 
-        Employee employee = Employee.builder()
+        Staff employee = Staff.builder()
                 .status(status)
                 .id(id)
                 .build();
@@ -170,8 +170,8 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @return
      */
     @Override
-    public Employee getById(Long id) {
-        Employee employee =employeeMapper.getById(id);
+    public Staff getById(Long id) {
+        Staff employee =employeeMapper.getById(id);
         employee.setPassword("****");
         return  employee;
     }
@@ -181,8 +181,8 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @param employeeDTO
      */
     @Override
-    public void update(EmployeeDTO employeeDTO) {
-        Employee employee = new Employee();
+    public void update(StaffDTO employeeDTO) {
+        Staff employee = new Staff();
         BeanUtils.copyProperties(employeeDTO, employee);
 
         employeeMapper.update(employee);
@@ -194,10 +194,10 @@ public class EmployeeServiceImpl implements EmployeeService {
      * @param employeeEditPasswordDTO
      */
     @Override
-    public void updatePassword(@RequestBody EmployeeEditPasswordDTO employeeEditPasswordDTO) {
+    public void updatePassword(@RequestBody StaffEditPasswordDTO employeeEditPasswordDTO) {
         employeeEditPasswordDTO.setEmpId(BaseContext.getCurrentId());
         //旧密码查询是否正确
-        Employee employee = employeeMapper.getById(employeeEditPasswordDTO.getEmpId());
+        Staff employee = employeeMapper.getById(employeeEditPasswordDTO.getEmpId());
         if (employee == null || !matchesPassword(employeeEditPasswordDTO.getOldPassword(), employee.getPassword())){
             throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
         }

@@ -8,7 +8,7 @@ import com.freshgo.entity.ShoppingCart;
 import com.freshgo.mapper.ProductMapper;
 import com.freshgo.mapper.ProductBundleMapper;
 import com.freshgo.mapper.ShoppingCartMapper;
-import com.freshgo.service.ShoppingCardService;
+import com.freshgo.service.ShoppingCartService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +19,7 @@ import java.util.List;
 
 @Service
 @Slf4j
-public class ShoppingCardServiceImpl implements ShoppingCardService {
+public class ShoppingCartServiceImpl implements ShoppingCartService {
 
     @Autowired
     private ShoppingCartMapper shoppingCartMapper;

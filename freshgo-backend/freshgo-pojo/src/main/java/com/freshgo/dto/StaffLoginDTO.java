@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 @Data
 @ApiModel(description = "员工登录时传递的数据模型")
-public class EmployeeLoginDTO implements Serializable {
+public class StaffLoginDTO implements Serializable {
 
     @NotBlank(message = "用户名不能为空")
     @ApiModelProperty("用户名")

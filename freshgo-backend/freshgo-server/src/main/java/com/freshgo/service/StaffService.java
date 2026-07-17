@@ -1,34 +1,34 @@
 package com.freshgo.service;
 
-import com.freshgo.dto.EmployeeDTO;
-import com.freshgo.dto.EmployeeEditPasswordDTO;
-import com.freshgo.dto.EmployeeLoginDTO;
-import com.freshgo.dto.EmployeePageQueryDTO;
-import com.freshgo.entity.Employee;
+import com.freshgo.dto.StaffDTO;
+import com.freshgo.dto.StaffEditPasswordDTO;
+import com.freshgo.dto.StaffLoginDTO;
+import com.freshgo.dto.StaffPageQueryDTO;
+import com.freshgo.entity.Staff;
 import com.freshgo.result.PageResult;
-import com.freshgo.vo.EmployeeLoginVO;
+import com.freshgo.vo.StaffLoginVO;
 
-public interface EmployeeService {
+public interface StaffService {
 
     /**
      * 员工登录
      * @param employeeLoginDTO
      * @return
      */
-    EmployeeLoginVO login(EmployeeLoginDTO employeeLoginDTO);
+    StaffLoginVO login(StaffLoginDTO employeeLoginDTO);
 
     /**
      * 新增员工
      * @param employeeDTO
      */
-    void save(EmployeeDTO employeeDTO);
+    void save(StaffDTO employeeDTO);
 
     /**
      * 分页查询
      * @param employeePageQueryDTO
      * @return
      */
-    PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+    PageResult pageQuery(StaffPageQueryDTO employeePageQueryDTO);
 
     /**
      * 启用禁用员工账号
@@ -42,18 +42,18 @@ public interface EmployeeService {
      * @param id
      * @return
      */
-    Employee getById(Long id);
+    Staff getById(Long id);
 
     /**
      * 编辑员工信息
      * @param employeeDTO
      */
-    void update(EmployeeDTO employeeDTO);
+    void update(StaffDTO employeeDTO);
 
 
     /**
      * 修改密码
      * @param employeeEditPasswordDTO
      */
-    void updatePassword(EmployeeEditPasswordDTO employeeEditPasswordDTO);
+    void updatePassword(StaffEditPasswordDTO employeeEditPasswordDTO);
 }
