@@ -1,6 +1,8 @@
 package com.freshgo.aspect;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -12,12 +14,22 @@ import org.springframework.stereotype.Component;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Aspect
 @Component
 @Slf4j
 public class LogAspect {
+
+    private static final String MASK = "******";
+    private static final Set<String> SENSITIVE_FIELDS = new HashSet<>(Arrays.asList(
+            "password", "oldpassword", "newpassword", "token", "authorization", "authentication",
+            "secret", "accesskeyid", "accesskeysecret", "apiv3key", "privatekey"
+    ));
 
     private final ObjectMapper objectMapper;
 
@@ -78,9 +90,38 @@ public class LogAspect {
             return "null";
         }
         try {
-            return objectMapper.writeValueAsString(obj);
+            JsonNode jsonNode = objectMapper.valueToTree(obj);
+            maskSensitiveFields(jsonNode);
+            return objectMapper.writeValueAsString(jsonNode);
         } catch (Exception e) {
-            return obj.toString();
+            return "<unserializable:" + obj.getClass().getSimpleName() + ">";
         }
+    }
+
+    private void maskSensitiveFields(JsonNode node) {
+        if (node == null) {
+            return;
+        }
+        if (node.isObject()) {
+            ObjectNode objectNode = (ObjectNode) node;
+            Iterator<Map.Entry<String, JsonNode>> fields = objectNode.fields();
+            while (fields.hasNext()) {
+                Map.Entry<String, JsonNode> field = fields.next();
+                if (isSensitive(field.getKey())) {
+                    objectNode.put(field.getKey(), MASK);
+                } else {
+                    maskSensitiveFields(field.getValue());
+                }
+            }
+        } else if (node.isArray()) {
+            node.forEach(this::maskSensitiveFields);
+        }
+    }
+
+    private boolean isSensitive(String fieldName) {
+        String normalized = fieldName.replace("-", "")
+                .replace("_", "")
+                .toLowerCase();
+        return SENSITIVE_FIELDS.contains(normalized);
     }
 }
