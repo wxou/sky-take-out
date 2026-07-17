@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController("userDishController")
-@RequestMapping("/user/dish")
+@RequestMapping({"/user/product", "/user/dish"})
 @Slf4j
 @Api(tags = "C端-菜品浏览接口")
 public class ProductController {

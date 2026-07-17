@@ -21,7 +21,7 @@ import javax.validation.constraints.NotNull;
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin/setmeal")
+@RequestMapping({"/admin/product-bundle", "/admin/setmeal"})
 @Api(tags = "套餐相关接口")
 @Slf4j
 @Validated

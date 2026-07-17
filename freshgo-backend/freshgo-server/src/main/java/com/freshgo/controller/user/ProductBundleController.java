@@ -19,7 +19,7 @@ import javax.validation.constraints.NotNull;
 import java.util.List;
 
 @RestController("userSetmealController")
-@RequestMapping("/user/setmeal")
+@RequestMapping({"/user/product-bundle", "/user/setmeal"})
 @Api(tags = "C端-套餐浏览接口")
 @Validated
 public class ProductBundleController {

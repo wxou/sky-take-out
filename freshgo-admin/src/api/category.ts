@@ -8,7 +8,7 @@ import request from '@/utils/request';
 // 查询分类列表接口
 export const getCategoryPage = (params: any) => {
   return request({
-    url: '/category/page',
+    url: '/product-category/page',
     method: 'get',
     params
   });
@@ -17,7 +17,7 @@ export const getCategoryPage = (params: any) => {
 // 删除当前列的接口
 export const deleCategory = (ids: string) => {
   return request({
-    url: '/category',
+    url: '/product-category',
     method: 'delete',
     params: { id:ids }
   });
@@ -26,7 +26,7 @@ export const deleCategory = (ids: string) => {
 // 修改接口
 export const editCategory = (params: any) => {
   return request({
-    url: '/category',
+    url: '/product-category',
     method: 'put',
     data: { ...params }
   });
@@ -35,7 +35,7 @@ export const editCategory = (params: any) => {
 // 新增接口
 export const addCategory = (params: any) => {
   return request({
-    url: '/category',
+    url: '/product-category',
     method: 'post',
     data: { ...params }
   });
@@ -44,7 +44,7 @@ export const addCategory = (params: any) => {
 // 修改---启用禁用接口
 export const enableOrDisableEmployee = (params: any) => {
   return request({
-    url: `/category/status/${params.status}`,
+    url: `/product-category/status/${params.status}`,
     method: 'post',
     params: { id:params.id }
   })

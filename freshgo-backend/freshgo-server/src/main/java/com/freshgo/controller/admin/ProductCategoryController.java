@@ -22,7 +22,7 @@ import java.util.List;
  * 分类管理
  */
 @RestController("adminCategoryController")
-@RequestMapping("/admin/category")
+@RequestMapping({"/admin/product-category", "/admin/category"})
 @Slf4j
 @Api(tags = "分类管理接口")
 @Validated

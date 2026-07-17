@@ -8,7 +8,7 @@ import request from '@/utils/request'
 // 查询列表数据
 export const getSetmealPage = (params: any) => {
   return request({
-    url: '/setmeal/page',
+    url: '/product-bundle/page',
     method: 'get',
     params,
   },)
@@ -17,7 +17,7 @@ export const getSetmealPage = (params: any) => {
 // 删除数据接口
 export const deleteSetmeal = (ids: string) => {
   return request({
-    url: '/setmeal',
+    url: '/product-bundle',
     method: 'delete',
     params: { ids }
   })
@@ -26,7 +26,7 @@ export const deleteSetmeal = (ids: string) => {
 // 修改数据接口
 export const editSetmeal = (params: any) => {
   return request({
-    url: '/setmeal',
+    url: '/product-bundle',
     method: 'put',
     data: { ...params }
   })
@@ -35,7 +35,7 @@ export const editSetmeal = (params: any) => {
 // 新增数据接口
 export const addSetmeal = (params: any) => {
   return request({
-    url: '/setmeal',
+    url: '/product-bundle',
     method: 'post',
     data: { ...params }
   })
@@ -44,7 +44,7 @@ export const addSetmeal = (params: any) => {
 // 查询详情接口
 export const querySetmealById = (id: string | (string | null)[]) => {
   return request({
-    url: `/setmeal/${id}`,
+    url: `/product-bundle/${id}`,
     method: 'get'
   })
 }
@@ -52,7 +52,7 @@ export const querySetmealById = (id: string | (string | null)[]) => {
 // 批量上架禁售
 export const setmealStatusByStatus = (params: any) => {
   return request({
-    url: `/setmeal/status/${params.status}`,
+    url: `/product-bundle/status/${params.status}`,
     method: 'post',
     params: { id: params.ids }
   })
@@ -61,7 +61,7 @@ export const setmealStatusByStatus = (params: any) => {
 //商品分类数据查询
 export const dishCategoryList = (params: any) => {
   return request({
-    url: `/category/list`,
+    url: `/product-category/list`,
     method: 'get',
     params: { ...params }
   })

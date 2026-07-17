@@ -12,7 +12,7 @@ export const userLogin = (params) => {
 // 商品和组合装的分类
 export const getCategoryList = (params) => {
 	return request({
-		url: '/category/list',
+		url: '/product-category/list',
 		method: 'GET',
 		params
 	})
@@ -21,7 +21,7 @@ export const getCategoryList = (params) => {
 // 查询商品管理列表
 export const dishListByCategoryId = (params) => {
 	return request({
-		url: '/dish/list',
+		url: '/product/list',
 		method: 'GET',
 		params
 	})
@@ -33,7 +33,7 @@ export const dishListByCategoryId = (params) => {
 // 根据type类型查询是组合装的接口
 export const querySetmeaList = (params) => {
 	return request({
-		url: '/setmeal/list',
+		url: '/product-bundle/list',
 		method: 'GET',
 		params
 	})
@@ -178,7 +178,7 @@ export const getAddressBookDefault = () => {
 // 此接口为首页查询组合装详情展示的接口
 export const querySetmealDishById = (params) => {
 	return request({
-		url: `/setmeal/dish/${params.id}`,
+		url: `/product-bundle/product/${params.id}`,
 		method: 'GET'
 	})
 }

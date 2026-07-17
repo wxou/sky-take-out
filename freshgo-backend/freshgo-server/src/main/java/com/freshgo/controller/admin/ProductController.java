@@ -26,7 +26,7 @@ import java.util.Set;
  * 菜品管理
  */
 @RestController
-@RequestMapping("/admin/dish")
+@RequestMapping({"/admin/product", "/admin/dish"})
 @Slf4j
 @Api(tags = "菜品相关接口")
 @Validated
