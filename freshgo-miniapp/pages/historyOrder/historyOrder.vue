@@ -87,7 +87,7 @@ export default {
 				count += Number(obj.number)
 				total += Number(obj.number) * Number(obj.amount)
 			})
-			return { count: count, total: (total/100) }
+			return { count: count, total: total.toFixed(2) }
 		},
 		statusWord (status) {
 			switch (status) {

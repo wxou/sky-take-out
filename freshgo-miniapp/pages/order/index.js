@@ -1,20 +1,11 @@
 	// import uniNavBar from '@/uni_modules/uni-nav-bar/components/uni-nav-bar/uni-nav-bar.vue'
 	import {
-		openTable,
-		getTableState,
-		getList,payOrder,
-		clearOrder,
-		getDishList,
-		addDish,
-		delDish,
-		getTableOrderDishList,
 		// 提交订单
 		submitOrderSubmit,
 		// 查询默认地址
 		getAddressBookDefault
 	} from '../api/api.js'
-	import initWebScoket from '../../utils/webscoket'
-	import {mapState, mapMutations, mapActions} from 'vuex'
+	import {mapState, mapMutations} from 'vuex'
 	import { baseUrl } from '../../utils/env'
 
 	export default {
@@ -147,7 +138,8 @@
 					payMethod: 1,
 					addressBookId: this.addressBookId,
 					remark: this.remark,
-					requestId: this.requestId
+					requestId: this.requestId,
+					amount: this.orderDishPrice
 				}
 				submitOrderSubmit(params).then(res => {
 					if (res.code === 1) {

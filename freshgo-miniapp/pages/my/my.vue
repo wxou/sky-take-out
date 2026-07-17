@@ -132,10 +132,10 @@ export default {
 					if(data.records.length > 0){
 						data.records[0].orderDetails.forEach(item=>{
 							number += item.number
-							amount += item.amount/100
+							amount += Number(item.amount)
 						})
 						this.sumOrder = {
-							amount: amount,
+							amount: amount.toFixed(2),
 							number:number
 						}
 					}

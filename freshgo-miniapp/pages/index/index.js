@@ -1,23 +1,10 @@
 import navBar from '../common/Navbar/navbar.vue'
-import
-	{
-		openTable,
-		getTableState,
-		getList,
-		clearOrder,
-		getMoreNorm,
-		getDishDetail,
-		getDishList,
-		addDish,
-		delDish,
-		getTableOrderDishList,
+import {
 		// FreshGo相关的接口
 		userLogin,
 		getCategoryList,
 		dishListByCategoryId,
-		commonDownload,
 		// 添加商品
-		addShoppingCart,
 		// 查询组合装列表的接口
 		querySetmeaList,
 		// 获取购物车集合
@@ -31,8 +18,7 @@ import
 		// 此接口为首页查询组合装详情展示的接口
 		querySetmealDishById
 	} from '../api/api.js'
-import initWebScoket from '../../utils/webscoket'
-import {mapState, mapMutations, mapActions} from 'vuex'
+import {mapState, mapMutations} from 'vuex'
 import { baseUrl } from '../../utils/env'
 export default {
 	data () {
@@ -111,102 +97,46 @@ export default {
 				uni.navigateTo({url: '/pages/nonet/index'})
 			}
 		})
-		if (options) {
-			if (!options.status && !options.formOrder) {
-				this.getData()
-			}
-		}
-		// 有sessionId免授权
-		// this.sessionId() && this.init()
+		this.token() ? this.init() : this.getData()
 	},
 	onShow () {
-		// 有sessionId免授权
-		this.sessionId() && this.init()
+		this.token() && this.init()
 	},
 	methods: {
-		...mapMutations(['setShopInfo', 'initdishListMut', 'setStoreInfo', 'setBaseUserInfo', 'setLodding', 'setSessionId']),
-		...mapState(['shopInfo', 'orderListData', 'baseUserInfo', 'lodding', 'sessionId']),
+		...mapMutations(['setShopInfo', 'initdishListMut', 'setStoreInfo', 'setBaseUserInfo', 'setLodding', 'setToken']),
+		...mapState(['shopInfo', 'orderListData', 'baseUserInfo', 'lodding', 'token']),
 		loginSync () {
 			return new Promise((resolve, reject) => {
 				uni.login({
-					// provider: 'weixin',
+					provider: 'weixin',
 					success: (loginRes) => {
 						if (loginRes.errMsg === 'login:ok') {
 							resolve(loginRes.code)
+						} else {
+							reject(new Error(loginRes.errMsg || '微信登录失败'))
 						}
-					}
+					},
+					fail: reject
 				})
 			})
 		},
-		getData () {
-			let res = wx.getMenuButtonBoundingClientRect()
-			let _this = this
+		async getData () {
+			const res = wx.getMenuButtonBoundingClientRect()
 			this.selectHeight = res.height
-			uni.showModal({
-				title: '温馨提示',
-				content: '亲，授权微信登录后才能正点餐！',
-				showCancel: false,
-				success(res) {
-					if (res.confirm) {
-						let jsCode = ''
-							uni.login({
-								provider: 'weixin',
-								success: (loginRes) => {
-									if (loginRes.errMsg === 'login:ok') {
-                    console.log('-=-=-=-=loginRes-=-=-=',loginRes)
-										jsCode = loginRes.code
-									}
-								}
-							})
-							// 授权
-							uni.getUserProfile({
-								desc: '登录',
-								success: function (userInfo) {
-									_this.setBaseUserInfo(userInfo.rawData)
-									const params = {
-										phone: jsCode,
-										avatar: userInfo.userInfo.avatarUrl,
-										name: userInfo.userInfo.nickName,
-										sex: userInfo.userInfo.gender
-									}
-									userLogin(params).then(success => {
-										if (success.code === 1) {
-											success.map && _this.setSessionId(success.map.sessionId)
-											_this.init()
-										}
-									}).catch(err => {
-									})
-								},
-								fail: function (err) {
-
-								}
-							})
-
-
-						// uni.getUserProfile({
-						// 	desc: '登录',
-						// 	success(userInfo) {
-						// 		_this.setBaseUserInfo(userInfo.rawData)
-						// 		const params = {
-						// 			phone: userInfo.signature,
-						// 			avatar: userInfo.userInfo.avatarUrl,
-						// 			name: userInfo.userInfo.nickName,
-						// 			sex: userInfo.userInfo.gender
-						// 		}
-						// 		// 咱们自己的的接口
-						// 		userLogin(params).then(success => {
-						// 			if (success.code === 1) {
-						// 				success.map && _this.setSessionId(success.map.sessionId)
-						// 				_this.init()
-						// 			}
-						// 		})
-						// 	},
-						// 	fail: function (err) {
-						// 	}
-						// })
-					}
+			try {
+				const code = await this.loginSync()
+				const result = await userLogin({ code })
+				if (result.code !== 1 || !result.data || !result.data.token) {
+					throw new Error(result.msg || '登录失败')
 				}
-			})
+				this.setToken(result.data.token)
+				this.init()
+			} catch (error) {
+				uni.showToast({
+					title: error.message || '登录失败',
+					icon: 'none'
+				})
+			}
 		},
 
 		async init () {
@@ -222,11 +152,10 @@ export default {
 			// 调用一次购物车集合---初始化
 			this.getTableOrderDishListes()
 		},
-		// 开桌操作 开桌后初始化websocket结束点餐信息
+		// 以下开桌流程为历史页面结构占位，当前 FreshGo 不启用桌台会话。
 		// async openTableHandle () {
 		// 	openTable({tableId: this.params.tableId, seatNumber: this.openTablePeoPleNumber}).then(res => {
 		// 		this.openTablePop = false
-		// 		// initWebScoket(this.params)
 		// 		this.getTableOrderDishListes()
 		// 		this.computOrderInfo()
 		// 	}).catch(err => {

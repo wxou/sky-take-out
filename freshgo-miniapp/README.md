@@ -5,7 +5,7 @@
 ## 本地运行
 
 1. 使用 HBuilderX 导入当前目录。
-2. 修改 `utils/env.js` 中的 `baseUrl` 和 `socketUrl`。
+2. 修改 `utils/env.js` 中的 `baseUrl`，本地默认指向 `http://localhost:8080/user`。
 3. 在 `manifest.json` 或微信开发者工具私有配置中填写自己的 AppID。
 4. 通过 HBuilderX 运行到微信开发者工具。
 

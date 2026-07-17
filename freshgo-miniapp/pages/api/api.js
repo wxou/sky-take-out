@@ -1,93 +1,5 @@
 import {request} from "../../utils/request.js"
 
-// 开桌
-export const openTable = (params) =>
-	request({
-		url: `/table/open/${params.tableId}/${params.seatNumber}`,
-		method: 'GET',
-		params
-	})
-
-// 获取桌台状态
-export const getTableState = (params) =>
-	request({
-		url: `/table/tableStatus/${params.shopId}/${params.storeId}/${params.tableId}`,
-		method: 'GET',
-		params,
-	})
-
-// 获取购物车商品
-export const getTableOrderDishList = (params) =>
-	request({
-		url: `/order/shopCart//${params.tableId}`,
-		method: 'GET',
-		params
-	})
-// 获取商品规格
-export const getMoreNorm = (params) =>
-	request({
-		url: `/dish/flavor/${params.dishId}`,
-		method: 'GET',
-		params,
-	})
-
-// 获取商品分类列表
-export const getList = (params) =>
-	request({
-		url: `/dish/category`,
-		method: 'GET',
-		params,
-	})
-
-// 获取商品详情
-export const getDishDetail = (params) =>
-	request({
-		url: `/dish/setmealDishList/${params.setmealId}`,
-		method: 'GET',
-		params,
-	})
-
-// 根据分类获取商品列表
-export const getDishList = (params) =>
-	request({
-		url: `/dish/dishPageList/${params.categoryId}/${params.type}/${params.page}/${params.pageSize}`,
-		method: 'GET',
-		params
-	})
-
-// 添加商品
-export const addDish = (params) =>
-	request({
-		url: `/order/addDish`,
-		method: 'POST',
-		params
-	})
-
-// 减少商品
-export const delDish = (params) =>
-	request({
-		url: `/order/decreaseDish/${params.tableId}/${params.dishId}`,
-		method: 'GET',
-		params
-	})
-
-// 清空购物车
-export const clearOrder = (params) =>
-	request({
-		url: `/order/cleanShopCart/${params.tableId}`,
-		method: 'GET',
-		params
-	})
-
-// 提交订单
-export const payOrder = (params) =>
-	request({
-		url: `/order/pay/${params.tableId}/${params.jsCode}`,
-		method: 'GET',
-		params
-	})
-
-
 // 用户登录
 export const userLogin = (params) => {
 	return request({
@@ -115,24 +27,8 @@ export const dishListByCategoryId = (params) => {
 	})
 }
 
-// 文件下载---预览
-export const commonDownload = (params) => {
-	return request({
-		url: '/common/download',
-		method: 'GET',
-		params
-	})
-}
 
 
-// 购物车----添加商品功能实现
-export const addShoppingCart = (params) => {
-	return request({
-		url: '/shoppingCart',
-		method: 'POST',
-		params
-	})
-}
 
 // 根据type类型查询是组合装的接口
 export const querySetmeaList = (params) => {
@@ -153,14 +49,6 @@ export const getShoppingCartList = (params) => {
 }
 
 
-// 修改购物车数量功能
-export const editHoppingCart = (params) => {
-	return request({
-		url: '/shoppingCart',
-		method: 'PUT',
-		params
-	})
-}
 
 
 // 购物车新增接口-new
@@ -196,7 +84,7 @@ export const delShoppingCart = (params) => {
 // 最近订单和历史订单
 export const queryOrderUserPage = (params) => {
 	return request({
-		url: '/order/userPage',
+		url: '/order/historyOrders',
 		method: 'GET',
 		params
 	})
@@ -252,11 +140,10 @@ export const editAddressBook = (params) => {
 
 // 删除地址
 export const delAddressBook = (ids) => {
-	console.log(ids)
 	return request({
-		url: `/addressBook/?ids=${ids}`,
+		url: `/addressBook?id=${ids}`,
 		method: 'DELETE',
-		params: { ids }
+		params: { id: ids }
 	})
 }
 
@@ -273,9 +160,9 @@ export const queryAddressBookById = (params) => {
 // 再来一单
 export const oneOrderAgain = (params) => {
 	return request({
-		url: '/order/again',
+		url: `/order/repetition/${params.id}`,
 		method: 'POST',
-		params
+		params: {}
 	})
 }
 

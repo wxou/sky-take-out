@@ -10,7 +10,7 @@ const store = new Vuex.Store({
 		orderListData:[] ,// 购物车列表信息
 		baseUserInfo: '', // 存储获取的用户微信的信息（用户名、头像）
 		lodding: false,
-		sessionId: '',
+		token: uni.getStorageSync('freshgo_token') || '',
     addressBackUrl: '',
     dishTypeIndex: 0
 	},
@@ -31,8 +31,9 @@ const store = new Vuex.Store({
 			console.log(5656, provider)
 			state.lodding = provider;
 		},
-		setSessionId(state, provider) {
-			state.sessionId = provider
+		setToken(state, provider) {
+			state.token = provider
+			uni.setStorageSync('freshgo_token', provider)
 		},
 		setAddressBackUrl(state, provider) {
 			state.addressBackUrl = provider

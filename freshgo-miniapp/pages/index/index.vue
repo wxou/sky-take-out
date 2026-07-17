@@ -251,7 +251,7 @@
 							</view>
 							<view class="dish_info">
 								<view class="dish_name"> {{ obj.name }} </view>
-								<view class="dish_price"> <text class="ico">￥</text> {{ obj.amount / 100 }} </view>
+							<view class="dish_price"> <text class="ico">￥</text> {{ Number(obj.amount).toFixed(2) }} </view>
 								<view class="dish_active">
 									<image v-if="obj.number && obj.number > 0" src="../../static/btn_red.png"  @click.stop="redDishAction(obj, '购物车')" class="dish_red" mode=""></image>
 									<text v-if="obj.number && obj.number > 0" class="dish_number">{{obj.number}}</text>
