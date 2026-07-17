@@ -23,6 +23,9 @@ Thumbs.db
 **/node_modules/
 **/node-modules/
 
+# Original UniApp source drop (kept locally as an untouched backup)
+/project-rjwm-weixin-uniapp/
+
 # --- Local env / secrets ---
 .env
 .env.*
