@@ -1,5 +1,6 @@
 package com.freshgo.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.freshgo.entity.ProductBundleItem;
 import lombok.Data;
 
@@ -32,6 +33,7 @@ public class ProductBundleDTO implements Serializable {
 
     private String image;
 
-    private List<ProductBundleItem> setmealDishes = new ArrayList<>();
+    @JsonAlias("setmealDishes")
+    private List<ProductBundleItem> items = new ArrayList<>();
 
 }

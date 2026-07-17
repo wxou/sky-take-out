@@ -44,5 +44,5 @@ public class ProductBundleVO implements Serializable {
     private String categoryName;
 
     //套餐和菜品的关联关系
-    private List<ProductBundleItem> setmealDishes = new ArrayList<>();
+    private List<ProductBundleItem> items = new ArrayList<>();
 }

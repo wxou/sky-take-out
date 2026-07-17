@@ -13,43 +13,43 @@ public interface ProductBundleItemMapper {
 
     /**
      * 根据菜品id查询套餐id
-     * @param dishIds
+     * @param productIds
      * @return
      */
-    List<Long> getSetmealIdsByDishIds(List<Long> dishIds);
+    List<Long> getProductBundleIdsByProductIds(List<Long> productIds);
 
     /**
      * 根据套餐id查询菜品id
-     * @param setmealIds
+     * @param productBundleIds
      * @return
      */
-    List<Long> getDishIdsBySetmealIds(List<Long> setmealIds);
+    List<Long> getProductIdsByProductBundleIds(List<Long> productBundleIds);
 
     /**
      * 批量插入套餐菜品关系数据
-     * @param setmealDishes
+     * @param items
      */
 //    @AutoFill(value = OperationType.INSERT)
-    void insertBatch(List<ProductBundleItem> setmealDishes);
+    void insertBatch(List<ProductBundleItem> items);
 
     /**
      * 根据套餐id查询套餐菜品关系
      * @param setmealID
      * @return
      */
-    List<ProductBundleItem> getBySetmealId(Long setmealID);
+    List<ProductBundleItem> getByProductBundleId(Long setmealID);
 
     /**
      * 根据套餐id删除套餐中菜品数据
-     * @param setmealId
+     * @param productBundleId
      * @return
      */
-    @Delete("delete from product_bundle_item where setmeal_id = #{setmealId}")
-    void deleteBySetmealId(Long setmealId);
+    @Delete("delete from product_bundle_item where product_bundle_id = #{productBundleId}")
+    void deleteByProductBundleId(Long productBundleId);
 
     /**
      * 根据套餐id批量删除套餐中的菜品数据
-     * @param setmealIds
+     * @param productBundleIds
      */
-    void deleteBySetmealIds(List<Long> setmealIds);
+    void deleteByProductBundleIds(List<Long> productBundleIds);
 }

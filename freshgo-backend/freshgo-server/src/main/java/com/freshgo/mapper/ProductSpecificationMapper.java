@@ -14,31 +14,31 @@ public interface ProductSpecificationMapper {
 
     /**
      * 批量插入口味数据
-     * @param flavors
+     * @param specifications
      */
 //    @AutoFill(value = OperationType.INSERT)
-    void insertBatch(List<ProductSpecification> flavors);
+    void insertBatch(List<ProductSpecification> specifications);
 
     /**
      * 根据菜品id删除对应的口味数据
-     * @param dishId
+     * @param productId
      * @return
      */
-    @Delete("delete from product_specification where dish_id = #{dishId}")
-    void deleteByDishId(Long dishId);
+    @Delete("delete from product_specification where product_id = #{productId}")
+    void deleteByProductId(Long productId);
 
     /**
      * 根据菜品id批量删除对应的口味数据
-     * @param dishIds
+     * @param productIds
      * @return
      */
-    void deleteByDishIds(List<Long> dishIds);
+    void deleteByProductIds(List<Long> productIds);
 
     /**
      * 根据菜品id查询对应的口味数据
-     * @param dishId
+     * @param productId
      * @return
      */
-    @Select("select * from product_specification where dish_id = #{dishId}")
-    List<ProductSpecification> getByDishId(Long dishId);
+    @Select("select * from product_specification where product_id = #{productId}")
+    List<ProductSpecification> getByProductId(Long productId);
 }

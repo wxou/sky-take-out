@@ -9,14 +9,14 @@
             <if test="userId != null">
                 and user_id = #{userId}
             </if>
-            <if test="dishId != null">
-                and dish_id = #{dishId}
+            <if test="productId != null">
+                and product_id = #{productId}
             </if>
-            <if test="setmealId != null">
-                and setmeal_id = #{setmealId}
+            <if test="productBundleId != null">
+                and product_bundle_id = #{productBundleId}
             </if>
-            <if test="dishFlavor != null">
-                and dish_flavor = #{dishFlavor}
+            <if test="productSpecification != null">
+                and product_specification = #{productSpecification}
             </if>
         </where>
     </select>
@@ -27,22 +27,22 @@
             <if test="userId != null">
                 and user_id = #{userId}
             </if>
-            <if test="dishId != null">
-                and dish_id = #{dishId}
+            <if test="productId != null">
+                and product_id = #{productId}
             </if>
-            <if test="setmealId != null">
-                and setmeal_id = #{setmealId}
+            <if test="productBundleId != null">
+                and product_bundle_id = #{productBundleId}
             </if>
-            <if test="dishFlavor != null">
-                and dish_flavor = #{dishFlavor}
+            <if test="productSpecification != null">
+                and product_specification = #{productSpecification}
             </if>
         </where>
     </delete>
 
     <insert id="insertBatch">
-        insert into shopping_cart (name, image, dish_id, setmeal_id, dish_flavor, number, amount, create_time, user_id) values
+        insert into shopping_cart (name, image, product_id, product_bundle_id, product_specification, number, amount, create_time, user_id) values
         <foreach collection="shoppingCartList" item="item" separator=",">
-            (#{item.name}, #{item.image}, #{item.dishId}, #{item.setmealId}, #{item.dishFlavor}, #{item.number}, #{item.amount}, #{item.createTime}, #{item.userId})
+            (#{item.name}, #{item.image}, #{item.productId}, #{item.productBundleId}, #{item.productSpecification}, #{item.number}, #{item.amount}, #{item.createTime}, #{item.userId})
         </foreach>
     </insert>
 

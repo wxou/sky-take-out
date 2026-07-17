@@ -29,8 +29,8 @@ public interface ShoppingCartMapper {
      * 插入购物车数据
      * @param shoppingCart
      */
-    @Insert("insert into shopping_cart (name, image, dish_id, setmeal_id, dish_flavor, number, amount, create_time, user_id) " +
-            "values (#{name}, #{image}, #{dishId}, #{setmealId}, #{dishFlavor}, #{number}, #{amount}, #{createTime}, #{userId})")
+    @Insert("insert into shopping_cart (name, image, product_id, product_bundle_id, product_specification, number, amount, create_time, user_id) " +
+            "values (#{name}, #{image}, #{productId}, #{productBundleId}, #{productSpecification}, #{number}, #{amount}, #{createTime}, #{userId})")
     void insert(ShoppingCart shoppingCart);
 
     /**

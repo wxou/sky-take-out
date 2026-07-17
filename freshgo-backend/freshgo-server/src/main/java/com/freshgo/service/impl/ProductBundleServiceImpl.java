@@ -47,11 +47,11 @@ public class ProductBundleServiceImpl implements ProductBundleService {
         setmealMapper.insert(setmeal);
 
         //保存套餐和菜品的关联关系，操作setmeal_dish，执行insert操作
-        Long setmealId = setmeal.getId();
-        List<ProductBundleItem> setmealDishes = setmealDTO.getSetmealDishes();
-        setmealDishes.forEach(setmealDish -> setmealDish.setSetmealId(setmealId));
-        log.info("套餐和菜品的关联关系：{}",setmealDishes);
-        setmealDishMapper.insertBatch(setmealDishes);
+        Long productBundleId = setmeal.getId();
+        List<ProductBundleItem> items = setmealDTO.getItems();
+        items.forEach(setmealDish -> setmealDish.setProductBundleId(productBundleId));
+        log.info("套餐和菜品的关联关系：{}",items);
+        setmealDishMapper.insertBatch(items);
 
     }
 
@@ -91,14 +91,14 @@ public class ProductBundleServiceImpl implements ProductBundleService {
         ProductBundle setmeal = setmealMapper.getById(id);
 
         //在查询套餐和菜品的关联关系
-        List<ProductBundleItem> setmealDishes = setmealDishMapper.getBySetmealId(id);
+        List<ProductBundleItem> items = setmealDishMapper.getByProductBundleId(id);
 
         //组装VO数据
         ProductBundleVO setmealVO = new ProductBundleVO();
         BeanUtils.copyProperties(setmeal, setmealVO);
         //更新时间
         setmealVO.setUpdateTime(setmeal.getUpdateTime());
-        setmealVO.setSetmealDishes(setmealDishes);
+        setmealVO.setItems(items);
         log.info("返回的数据: {}",setmealVO);
         return setmealVO;
     }
@@ -115,12 +115,12 @@ public class ProductBundleServiceImpl implements ProductBundleService {
         setmealMapper.update(setmeal);
 
         //删除套餐中的菜品数据
-        setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
+        setmealDishMapper.deleteByProductBundleId(setmealDTO.getId());
 
         //插入新的菜品数据
-        List<ProductBundleItem> setmealDishes = setmealDTO.getSetmealDishes();
-        setmealDishes.forEach(setmealDish -> setmealDish.setSetmealId(setmealDTO.getId()));
-        setmealDishMapper.insertBatch(setmealDishes);
+        List<ProductBundleItem> items = setmealDTO.getItems();
+        items.forEach(setmealDish -> setmealDish.setProductBundleId(setmealDTO.getId()));
+        setmealDishMapper.insertBatch(items);
     }
 
     @Override
@@ -135,8 +135,8 @@ public class ProductBundleServiceImpl implements ProductBundleService {
             }
         }
 //        //判断套餐是否能够删除 -- 是否存在关联的菜品
-//        List<Long> dishIds = setmealDishMapper.getDishIdsBySetmealIds(ids);
-//        if (dishIds != null && dishIds.size() > 0) {
+//        List<Long> productIds = setmealDishMapper.getProductIdsByProductBundleIds(ids);
+//        if (productIds != null && productIds.size() > 0) {
 //            //关联了菜品，不能删除
 //            throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
 //        }
@@ -145,7 +145,7 @@ public class ProductBundleServiceImpl implements ProductBundleService {
         setmealMapper.deleteByIds(ids);
 
         //删除套餐中的菜品数据
-        setmealDishMapper.deleteBySetmealIds(ids);
+        setmealDishMapper.deleteByProductBundleIds(ids);
     }
 
     /**
@@ -167,6 +167,6 @@ public class ProductBundleServiceImpl implements ProductBundleService {
      * @return
      */
     public List<ProductItemVO> getDishItemById(Long id) {
-        return setmealMapper.getDishItemBySetmealId(id);
+        return setmealMapper.getDishItemByProductBundleId(id);
     }
 }

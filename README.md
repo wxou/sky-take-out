@@ -20,7 +20,7 @@ FreshGo 是在“苍穹外卖 / 瑞吉外卖”教学项目基础上进行的二
 - Maven 坐标、模块、Java 包名和启动类迁移到 `freshgo` / `com.freshgo`。
 - 数据库名和 Spring 配置前缀迁移为 `freshgo`，敏感配置改由本地文件或环境变量提供。
 - 生鲜商品增加 SKU、品牌、单位、净含量、产地、储存条件、保质期和展示库存字段。
-- Flyway V3 提供生鲜分类和演示商品数据；V4 将课程表原位迁移为 `product` / `product_bundle` / `staff` 等 FreshGo 表名。Java 领域类已重构为 `Product` / `ProductBundle` / `Staff`，旧 URL 仅作为兼容别名保留。
+- Flyway V3 提供生鲜分类和演示商品数据；V4 将课程表原位迁移为 `product` / `product_bundle` / `staff` 等 FreshGo 表名；V5 将关联字段统一为 `product_id`、`product_bundle_id`、`product_specification`。Java 领域类已重构为 `Product` / `ProductBundle` / `Staff`，旧 URL 仅作为兼容别名保留。
 - 管理端支持生鲜商品字段维护、SKU 查询、展示库存查看，并使用 FreshGo 原创 SVG 标识和绿色主题。
 - 用可维护的 UniApp 源码替换小程序编译产物，完成 FreshGo 首页、文案、主题和本地联调配置。
 - 下单采用 `requestId` 幂等键；订单状态更新使用“订单 ID + 原状态”条件更新；订单金额由服务端重算。
@@ -64,7 +64,7 @@ mvn clean test
 mvn spring-boot:run -pl freshgo-server
 ```
 
-服务默认地址为 `http://localhost:8080`，Knife4j 文档为 `http://localhost:8080/doc.html`。首次启动时 Flyway 会依次执行 V1、V2、V3、V4。
+服务默认地址为 `http://localhost:8080`，Knife4j 文档为 `http://localhost:8080/doc.html`。首次启动时 Flyway 会依次执行 V1 至 V5。
 
 生产或共享环境必须设置两个不同的随机 JWT 密钥：
 
@@ -107,8 +107,9 @@ npm run build:modern-node
 - `V2__password_and_order_idempotency.sql`：BCrypt 与订单幂等改造。
 - `V3__fresh_product_catalog.sql`：生鲜商品字段、分类和演示商品。
 - `V4__rename_domain_tables.sql`：无损重命名课程领域表和商品索引，最终表名为 `product_category`、`product`、`product_specification`、`staff`、`product_bundle`、`product_bundle_item`。
+- `V5__rename_domain_columns.sql`：无损重命名商品、组合商品、订单明细和购物车关联字段及索引；Java/JSON 使用 `productId`、`productBundleId`、`productSpecification`、`specifications`、`items`。
 
-已执行的迁移文件不可修改；后续库存、配送时段、售后等能力应继续新增 V5、V6 等迁移。
+已执行的迁移文件不可修改；后续库存、配送时段、售后等能力应继续新增 V6、V7 等迁移。
 
 ## 验证
 

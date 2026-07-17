@@ -51,7 +51,7 @@ public class ProductVO implements Serializable {
     //分类名称
     private String categoryName;
     //商品关联的规格选项（兼容原口味结构）
-    private List<ProductSpecification> flavors = new ArrayList<>();
+    private List<ProductSpecification> specifications = new ArrayList<>();
 
     //private Integer copies;
 }

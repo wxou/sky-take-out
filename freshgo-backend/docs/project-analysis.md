@@ -13,13 +13,14 @@ FreshGo 后端已经完成 Maven 模块、Java 包名、启动类、配置前缀
 - 地址和用户订单接口校验当前用户归属，防止横向越权。
 - 管理端/用户端 JWT 使用不同密钥、请求头和拦截器；敏感员工接口使用角色切面。
 - 员工密码支持历史 MD5 校验成功后自动升级 BCrypt。
-- Flyway 管理 V1 基线、V2 密码和幂等、V3 生鲜商品模型、V4 FreshGo 领域表重命名。
+- Flyway 管理 V1 基线、V2 密码和幂等、V3 生鲜商品模型、V4 FreshGo 领域表重命名、V5 领域关联字段重命名。
 - 运行态领域表统一为 `product_category`、`product`、`product_specification`、`staff`、`product_bundle`、`product_bundle_item`，Mapper 不再依赖课程旧表名。
+- 商品关联列统一为 `product_id`、`product_bundle_id`、`product_specification`；Java/JSON 字段统一为 `productId`、`productBundleId`、`productSpecification`、`specifications`、`items`。
 - Redis/Spring Cache 用于店铺状态和商品查询，WebSocket 用于在线提醒，Spring Task 处理订单超时和门店收口。
 
 ## 验证证据
 
-- Maven `verify`：45 个测试，0 失败、0 错误、2 个需外部环境的测试跳过。
+- Maven `verify`：46 个测试，0 失败、0 错误、2 个需外部环境的测试跳过。
 - 管理端生产构建成功，小程序接口路径和鉴权配置完成静态检查。
 - 使用两套独立 MySQL 数据库、独立 Redis 测试实例和真实启动的后端，逐一请求全部 74 个 Controller 方法，两轮结果均为 74/74。
 - 全接口范围包含后台和用户端 CRUD、登录鉴权、购物车、地址、下单支付、后台履约、催单、重复下单、文件上传、报表查询、Excel 导出和支付回调。
@@ -42,6 +43,13 @@ FreshGo 后端已经完成 Maven 模块、Java 包名、启动类、配置前缀
 - 已有 `freshgo` 数据库从 V3 原位升级到 V4 后正常启动，管理/用户商品查询使用新表名成功。
 - 隔离空库从 V1 连续迁移到 V4，最终六张 FreshGo 领域表全部存在、六张课程旧表数量为 0。
 - `product` 表索引已同步迁移为 `uk_product_sku_code` 和 `idx_product_stock`。
+
+## V5 字段验证
+
+- 现有数据库从 V4 升级到 V5 后，四张受影响表共 9 个 FreshGo 新列全部存在，旧列数量为 0。
+- 空数据库从 V1 连续迁移到 V5，结果同样为 9 个新列、0 个旧列。
+- 商品规格和组合商品关联索引已同步改名；商品、组合商品、购物车及“加购 → 下单 → 查询明细 → 取消”的新字段链路完成真实 MySQL/Redis 运行验证。
+- 旧 JSON 字段只作为 `@JsonAlias` 输入兼容，不再出现在新响应中。
 
 ## 当前明确边界
 

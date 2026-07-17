@@ -127,7 +127,7 @@ class OrderServiceImplSecurityTest {
         ShoppingCart cart = new ShoppingCart();
         cart.setAmount(new BigDecimal("12.50"));
         cart.setNumber(2);
-        cart.setDishId(1L);
+        cart.setProductId(1L);
         cart.setName("测试菜品");
 
         when(addressBookMapper.getByIdAndUserId(ADDRESS_ID, USER_ID)).thenReturn(addressBook);
@@ -204,7 +204,7 @@ class OrderServiceImplSecurityTest {
                 .id(ADDRESS_ID).userId(USER_ID).phone("13800000000")
                 .consignee("测试用户").detail("测试地址").build();
         ShoppingCart cart = ShoppingCart.builder()
-                .amount(new BigDecimal("12.50")).number(1).dishId(1L).name("测试菜品").build();
+                .amount(new BigDecimal("12.50")).number(1).productId(1L).name("测试菜品").build();
         Orders winner = existingOrder();
 
         when(orderMapper.getByUserIdAndRequestId(USER_ID, "security-test-request-1"))

@@ -1,5 +1,6 @@
 package com.freshgo.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,11 +22,13 @@ public class ProductBundleItem implements Serializable {
 
     private Long id;
 
-    //套餐id
-    private Long setmealId;
+    //组合商品id
+    @JsonAlias("setmealId")
+    private Long productBundleId;
 
-    //菜品id
-    private Long dishId;
+    //商品id
+    @JsonAlias("dishId")
+    private Long productId;
 
     //菜品名称 （冗余字段）
     private String name;

@@ -54,17 +54,17 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             //如果不存在,需要插入一条购物车数据
 
             //判断本次添加到购物车的是菜品还是套餐
-            Long dishId = shoppingCartDTO.getDishId();
-            if (dishId != null) {
+            Long productId = shoppingCartDTO.getProductId();
+            if (productId != null) {
                 //本次添加到购物车的是菜品
-                Product dish = dishMapper.getById(dishId);
+                Product dish = dishMapper.getById(productId);
                 shoppingCart.setName(dish.getName());
                 shoppingCart.setImage(dish.getImage());
                 shoppingCart.setAmount(dish.getPrice());
             }else{
                 //本次添加到购物车是套餐
-                Long setmealId =shoppingCartDTO.getSetmealId();
-                ProductBundle setmeal = setmealMapper.getById(setmealId);
+                Long productBundleId =shoppingCartDTO.getProductBundleId();
+                ProductBundle setmeal = setmealMapper.getById(productBundleId);
                 shoppingCart.setName(setmeal.getName());
                 shoppingCart.setImage(setmeal.getImage());
                 shoppingCart.setAmount(setmeal.getPrice());

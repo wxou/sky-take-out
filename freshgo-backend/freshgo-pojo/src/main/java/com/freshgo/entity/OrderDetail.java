@@ -27,14 +27,14 @@ public class OrderDetail implements Serializable {
     //订单id
     private Long orderId;
 
-    //菜品id
-    private Long dishId;
+    //商品id
+    private Long productId;
 
-    //套餐id
-    private Long setmealId;
+    //组合商品id
+    private Long productBundleId;
 
-    //口味
-    private String dishFlavor;
+    //选中的商品规格
+    private String productSpecification;
 
     //数量
     private Integer number;

@@ -4,15 +4,15 @@
 <mapper namespace="com.freshgo.mapper.ProductSpecificationMapper">
 
     <insert id="insertBatch">
-        insert into product_specification(dish_id, name, value) values
-        <foreach collection="flavors" item="dishFlavor" separator=",">
-            (#{dishFlavor.dishId}, #{dishFlavor.name}, #{dishFlavor.value})
+        insert into product_specification(product_id, name, value) values
+        <foreach collection="specifications" item="productSpecification" separator=",">
+            (#{productSpecification.productId}, #{productSpecification.name}, #{productSpecification.value})
         </foreach>
     </insert>
-    <delete id="deleteByDishIds">
-        delete from product_specification where dish_id in
-        <foreach collection="dishIds" item="dishId" separator="," open="(" close=")">
-            #{dishId}
+    <delete id="deleteByProductIds">
+        delete from product_specification where product_id in
+        <foreach collection="productIds" item="productId" separator="," open="(" close=")">
+            #{productId}
         </foreach>
     </delete>
 </mapper>

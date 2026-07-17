@@ -35,7 +35,7 @@ public class ProductServiceImpl implements ProductService {
     private ProductMapper dishMapper;
 
     @Autowired
-    private ProductSpecificationMapper dishFlavorMapper;
+    private ProductSpecificationMapper productSpecificationMapper;
 
     @Autowired
     private ProductBundleItemMapper setmealDishMapper;
@@ -56,13 +56,13 @@ public class ProductServiceImpl implements ProductService {
         dishMapper.insert(dish);
 
         //获取插入后的菜品的id
-        Long dishId = dish.getId();
+        Long productId = dish.getId();
 
         //向口味表插入n条数据
-        List<ProductSpecification> flavors = dishDTO.getFlavors();
-        if (flavors != null && flavors.size() > 0){
-            flavors.forEach(dishFlavor -> dishFlavor.setDishId(dishId));
-            dishFlavorMapper.insertBatch(flavors);
+        List<ProductSpecification> specifications = dishDTO.getSpecifications();
+        if (specifications != null && specifications.size() > 0){
+            specifications.forEach(productSpecification -> productSpecification.setProductId(productId));
+            productSpecificationMapper.insertBatch(specifications);
 
         }
 
@@ -97,46 +97,46 @@ public class ProductServiceImpl implements ProductService {
             }
         }
         //判断菜品是否能够删除 -- 是否被套餐关联了
-        List<Long> setmealIds = setmealDishMapper.getSetmealIdsByDishIds(ids);
-        if (setmealIds != null && setmealIds.size() > 0){
+        List<Long> productBundleIds = setmealDishMapper.getProductBundleIdsByProductIds(ids);
+        if (productBundleIds != null && productBundleIds.size() > 0){
             //当前菜品被套餐关联了,不能删除
             throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
         }
         //删除菜品表中的数据
         dishMapper.deleteByIds(ids);
         //删除口味表关联的数据
-        dishFlavorMapper.deleteByDishIds(ids);
+        productSpecificationMapper.deleteByProductIds(ids);
 //        for (Long id : ids) {
 //            dishMapper.deleteById(id);
 //            //删除菜品口味的关联数据
-//            dishFlavorMapper.deleteByDishId(id);
+//            productSpecificationMapper.deleteByProductId(id);
 //        }
 
         //List<Long> canDeleteIds = new ArrayList<>(ids);
 
         // 判断菜品是否能够删除 -- 过滤掉起售中的菜品
-//        List<Long> enableDishIds = new ArrayList<>();
+//        List<Long> enableProductIds = new ArrayList<>();
 //        for (Long id : ids) {
 //            Product dish = dishMapper.getById(id);
 //            if (dish != null && dish.getStatus() == StatusConstant.ENABLE) {
-//                enableDishIds.add(id);
+//                enableProductIds.add(id);
 //            }
 //        }
-//        if (!enableDishIds.isEmpty()) {
-//            canDeleteIds.removeAll(enableDishIds);
-//            log.warn("以下菜品处于起售状态，无法删除: {}", enableDishIds);
+//        if (!enableProductIds.isEmpty()) {
+//            canDeleteIds.removeAll(enableProductIds);
+//            log.warn("以下菜品处于起售状态，无法删除: {}", enableProductIds);
 //        }
 //
 //        // 判断菜品是否能够删除 -- 过滤掉被套餐关联的菜品
 //        if (!canDeleteIds.isEmpty()) {
 //            //
-//            List<Long> relatedSetmealIds = setmealDishMapper.getSetmealIdsByDishIds(canDeleteIds);
-//            if (relatedSetmealIds != null && !relatedSetmealIds.isEmpty()) {
+//            List<Long> relatedProductBundleIds = setmealDishMapper.getProductBundleIdsByProductIds(canDeleteIds);
+//            if (relatedProductBundleIds != null && !relatedProductBundleIds.isEmpty()) {
 //                // 获取被关联的菜品id列表
-//                List<Long> relatedDishIds = setmealDishMapper.getDishIdsBySetmealIds(relatedSetmealIds);
-//                if (relatedDishIds != null && !relatedDishIds.isEmpty()) {
-//                    canDeleteIds.removeAll(relatedDishIds);
-//                    log.warn("以下菜品被套餐关联，无法删除: {}", relatedDishIds);
+//                List<Long> relatedProductIds = setmealDishMapper.getProductIdsByProductBundleIds(relatedProductBundleIds);
+//                if (relatedProductIds != null && !relatedProductIds.isEmpty()) {
+//                    canDeleteIds.removeAll(relatedProductIds);
+//                    log.warn("以下菜品被套餐关联，无法删除: {}", relatedProductIds);
 //                }
 //            }
 //
@@ -145,14 +145,14 @@ public class ProductServiceImpl implements ProductService {
 //                // 批量删除菜品表中的数据
 //                dishMapper.deleteByIds(canDeleteIds);
 //                // 批量删除菜品口味的关联数据
-//                dishFlavorMapper.deleteByDishIds(canDeleteIds);
+//                productSpecificationMapper.deleteByProductIds(canDeleteIds);
 //                log.info("成功删除菜品: {}", canDeleteIds);
 //            }
 //        }
 //
 //        // 如果所有菜品都不能删除，给出提示
 //        if (canDeleteIds.isEmpty() && !ids.isEmpty()) {
-//            if (!enableDishIds.isEmpty()) {
+//            if (!enableProductIds.isEmpty()) {
 //                throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
 //            } else {
 //                throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
@@ -173,12 +173,12 @@ public class ProductServiceImpl implements ProductService {
         Product dish = dishMapper.getById(id);
 
         // 查询口味数据
-        List<ProductSpecification> dishFlavors =dishFlavorMapper.getByDishId(id);
+        List<ProductSpecification> productSpecifications =productSpecificationMapper.getByProductId(id);
         // 封装DishVO
         ProductVO dishVO = new ProductVO();
         //属性拷贝
         BeanUtils.copyProperties(dish,dishVO);
-        dishVO.setFlavors(dishFlavors);
+        dishVO.setSpecifications(productSpecifications);
         return dishVO;
     }
 
@@ -195,13 +195,13 @@ public class ProductServiceImpl implements ProductService {
         dishMapper.update(dish);
 
         //删除原有口味数据
-        dishFlavorMapper.deleteByDishId(dishDTO.getId());
+        productSpecificationMapper.deleteByProductId(dishDTO.getId());
 
         //插入新的口味数据
-        List<ProductSpecification> flavors = dishDTO.getFlavors();
-        if (flavors != null && flavors.size() > 0){
-            flavors.forEach(dishFlavor -> dishFlavor.setDishId(dishDTO.getId()));
-            dishFlavorMapper.insertBatch(flavors);
+        List<ProductSpecification> specifications = dishDTO.getSpecifications();
+        if (specifications != null && specifications.size() > 0){
+            specifications.forEach(productSpecification -> productSpecification.setProductId(dishDTO.getId()));
+            productSpecificationMapper.insertBatch(specifications);
         }
 
 
@@ -254,9 +254,9 @@ public class ProductServiceImpl implements ProductService {
             BeanUtils.copyProperties(d,dishVO);
 
             //根据菜品id查询对应的口味
-            List<ProductSpecification> flavors = dishFlavorMapper.getByDishId(d.getId());
+            List<ProductSpecification> specifications = productSpecificationMapper.getByProductId(d.getId());
 
-            dishVO.setFlavors(flavors);
+            dishVO.setSpecifications(specifications);
             dishVOList.add(dishVO);
         }
 

@@ -66,13 +66,13 @@ public interface ProductBundleMapper {
 
     /**
      * 根据套餐id查询菜品选项
-     * @param setmealId
+     * @param productBundleId
      * @return
      */
     @Select("select sd.name, sd.copies, d.image, d.description " +
-            "from product_bundle_item sd left join product d on sd.dish_id = d.id " +
-            "where sd.setmeal_id = #{setmealId}")
-    List<ProductItemVO> getDishItemBySetmealId(Long setmealId);
+            "from product_bundle_item sd left join product d on sd.product_id = d.id " +
+            "where sd.product_bundle_id = #{productBundleId}")
+    List<ProductItemVO> getDishItemByProductBundleId(Long productBundleId);
 
     /**
      * 根据条件统计套餐数量

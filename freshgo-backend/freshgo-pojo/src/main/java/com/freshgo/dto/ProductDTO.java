@@ -1,5 +1,6 @@
 package com.freshgo.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.freshgo.entity.ProductSpecification;
 import lombok.Data;
 
@@ -59,6 +60,7 @@ public class ProductDTO implements Serializable {
 
     private Integer status;
 
-    private List<ProductSpecification> flavors = new ArrayList<>();
+    @JsonAlias("flavors")
+    private List<ProductSpecification> specifications = new ArrayList<>();
 
 }
