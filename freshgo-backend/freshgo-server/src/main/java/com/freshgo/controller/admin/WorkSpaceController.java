@@ -3,9 +3,9 @@ package com.freshgo.controller.admin;
 import com.freshgo.result.Result;
 import com.freshgo.service.WorkspaceService;
 import com.freshgo.vo.BusinessDataVO;
-import com.freshgo.vo.DishOverViewVO;
+import com.freshgo.vo.ProductOverviewVO;
 import com.freshgo.vo.OrderOverViewVO;
-import com.freshgo.vo.SetmealOverViewVO;
+import com.freshgo.vo.ProductBundleOverviewVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -60,7 +60,7 @@ public class WorkSpaceController {
      */
     @GetMapping("/overviewDishes")
     @ApiOperation("查询菜品总览")
-    public Result<DishOverViewVO> dishOverView(){
+    public Result<ProductOverviewVO> dishOverView(){
         return Result.success(workspaceService.getDishOverView());
     }
 
@@ -70,7 +70,7 @@ public class WorkSpaceController {
      */
     @GetMapping("/overviewSetmeals")
     @ApiOperation("查询套餐总览")
-    public Result<SetmealOverViewVO> setmealOverView(){
+    public Result<ProductBundleOverviewVO> setmealOverView(){
         return Result.success(workspaceService.getSetmealOverView());
     }
 }

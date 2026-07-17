@@ -1,9 +1,9 @@
 package com.freshgo.service;
 
 import com.freshgo.vo.BusinessDataVO;
-import com.freshgo.vo.DishOverViewVO;
+import com.freshgo.vo.ProductOverviewVO;
 import com.freshgo.vo.OrderOverViewVO;
-import com.freshgo.vo.SetmealOverViewVO;
+import com.freshgo.vo.ProductBundleOverviewVO;
 import java.time.LocalDateTime;
 
 public interface WorkspaceService {
@@ -26,12 +26,12 @@ public interface WorkspaceService {
      * 查询菜品总览
      * @return
      */
-    DishOverViewVO getDishOverView();
+    ProductOverviewVO getDishOverView();
 
     /**
      * 查询套餐总览
      * @return
      */
-    SetmealOverViewVO getSetmealOverView();
+    ProductBundleOverviewVO getSetmealOverView();
 
 }

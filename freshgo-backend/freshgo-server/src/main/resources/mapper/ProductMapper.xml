@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.freshgo.mapper.ProductMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into freshgo.dish(name, category_id, price, sku_code, brand, unit, net_content, origin,
+                                 storage_condition, shelf_life_days, stock, image, description,
+                                 create_time, update_time, create_user, update_user, status)
+            values
+        (#{name}, #{categoryId}, #{price}, #{skuCode}, #{brand}, #{unit}, #{netContent}, #{origin},
+         #{storageCondition}, #{shelfLifeDays}, #{stock}, #{image}, #{description},
+         #{createTime}, #{updateTime}, #{createUser}, #{updateUser}, #{status})
+    </insert>
+
+    <select id="pageQuery" resultType="com.freshgo.vo.ProductVO">
+        select d.*,c.name as category_name from freshgo.dish d left join freshgo.category c on d.category_id = c.id
+        <where>
+            <if test="name != null">
+                and d.name like concat('%',#{name},'%')
+            </if>
+            <if test="skuCode != null and skuCode != ''">
+                and d.sku_code like concat('%',#{skuCode},'%')
+            </if>
+            <if test="categoryId != null">
+                and d.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and d.status = #{status}
+            </if>
+        </where>
+        order by d.create_time desc
+    </select>
+
+    <delete id="deleteByIds">
+        delete from freshgo.dish where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="update">
+        update freshgo.dish
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="skuCode != null and skuCode != ''">
+                sku_code = #{skuCode},
+            </if>
+            <if test="brand != null">
+                brand = #{brand},
+            </if>
+            <if test="unit != null and unit != ''">
+                unit = #{unit},
+            </if>
+            <if test="netContent != null">
+                net_content = #{netContent},
+            </if>
+            <if test="origin != null">
+                origin = #{origin},
+            </if>
+            <if test="storageCondition != null">
+                storage_condition = #{storageCondition},
+            </if>
+            <if test="shelfLifeDays != null">
+                shelf_life_days = #{shelfLifeDays},
+            </if>
+            <if test="stock != null">
+                stock = #{stock},
+            </if>
+            <if test="image != null">
+                image = #{image},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="updateUser != null">
+                update_user = #{updateUser},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="list" resultType="com.freshgo.entity.Product">
+        select * from freshgo.dish
+        <where>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="name != null">
+                and name like concat('%',#{name},'%')
+            </if>
+        </where>
+    </select>
+
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(id) from freshgo.dish
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
+
+
+</mapper>

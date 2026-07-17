@@ -2,15 +2,15 @@ package com.freshgo.service.impl;
 
 import com.freshgo.constant.StatusConstant;
 import com.freshgo.entity.Orders;
-import com.freshgo.mapper.DishMapper;
+import com.freshgo.mapper.ProductMapper;
 import com.freshgo.mapper.OrderMapper;
-import com.freshgo.mapper.SetmealMapper;
+import com.freshgo.mapper.ProductBundleMapper;
 import com.freshgo.mapper.UserMapper;
 import com.freshgo.service.WorkspaceService;
 import com.freshgo.vo.BusinessDataVO;
-import com.freshgo.vo.DishOverViewVO;
+import com.freshgo.vo.ProductOverviewVO;
 import com.freshgo.vo.OrderOverViewVO;
-import com.freshgo.vo.SetmealOverViewVO;
+import com.freshgo.vo.ProductBundleOverviewVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,9 +28,9 @@ public class WorkspaceServiceImpl implements WorkspaceService {
     @Autowired
     private UserMapper userMapper;
     @Autowired
-    private DishMapper dishMapper;
+    private ProductMapper dishMapper;
     @Autowired
-    private SetmealMapper setmealMapper;
+    private ProductBundleMapper setmealMapper;
 
     /**
      * 根据时间段统计营业数据
@@ -128,7 +128,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      *
      * @return
      */
-    public DishOverViewVO getDishOverView() {
+    public ProductOverviewVO getDishOverView() {
         Map<String, Object> map = new HashMap<>();
         map.put("status", StatusConstant.ENABLE);
         Integer sold = dishMapper.countByMap(map);
@@ -136,7 +136,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         map.put("status", StatusConstant.DISABLE);
         Integer discontinued = dishMapper.countByMap(map);
 
-        return DishOverViewVO.builder()
+        return ProductOverviewVO.builder()
                 .sold(sold)
                 .discontinued(discontinued)
                 .build();
@@ -147,7 +147,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      *
      * @return
      */
-    public SetmealOverViewVO getSetmealOverView() {
+    public ProductBundleOverviewVO getSetmealOverView() {
         Map<String, Object> map = new HashMap<>();
         map.put("status", StatusConstant.ENABLE);
         Integer sold = setmealMapper.countByMap(map);
@@ -155,7 +155,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
         map.put("status", StatusConstant.DISABLE);
         Integer discontinued = setmealMapper.countByMap(map);
 
-        return SetmealOverViewVO.builder()
+        return ProductBundleOverviewVO.builder()
                 .sold(sold)
                 .discontinued(discontinued)
                 .build();

@@ -2,11 +2,11 @@ package com.freshgo.service.impl;
 
 import com.freshgo.context.BaseContext;
 import com.freshgo.dto.ShoppingCartDTO;
-import com.freshgo.entity.Dish;
-import com.freshgo.entity.Setmeal;
+import com.freshgo.entity.Product;
+import com.freshgo.entity.ProductBundle;
 import com.freshgo.entity.ShoppingCart;
-import com.freshgo.mapper.DishMapper;
-import com.freshgo.mapper.SetmealMapper;
+import com.freshgo.mapper.ProductMapper;
+import com.freshgo.mapper.ProductBundleMapper;
 import com.freshgo.mapper.ShoppingCartMapper;
 import com.freshgo.service.ShoppingCardService;
 import lombok.extern.slf4j.Slf4j;
@@ -25,10 +25,10 @@ public class ShoppingCardServiceImpl implements ShoppingCardService {
     private ShoppingCartMapper shoppingCartMapper;
 
     @Autowired
-    private DishMapper dishMapper;
+    private ProductMapper dishMapper;
 
     @Autowired
-    private SetmealMapper setmealMapper;
+    private ProductBundleMapper setmealMapper;
 
     /**
      * 添加购物车
@@ -57,14 +57,14 @@ public class ShoppingCardServiceImpl implements ShoppingCardService {
             Long dishId = shoppingCartDTO.getDishId();
             if (dishId != null) {
                 //本次添加到购物车的是菜品
-                Dish dish = dishMapper.getById(dishId);
+                Product dish = dishMapper.getById(dishId);
                 shoppingCart.setName(dish.getName());
                 shoppingCart.setImage(dish.getImage());
                 shoppingCart.setAmount(dish.getPrice());
             }else{
                 //本次添加到购物车是套餐
                 Long setmealId =shoppingCartDTO.getSetmealId();
-                Setmeal setmeal = setmealMapper.getById(setmealId);
+                ProductBundle setmeal = setmealMapper.getById(setmealId);
                 shoppingCart.setName(setmeal.getName());
                 shoppingCart.setImage(setmeal.getImage());
                 shoppingCart.setAmount(setmeal.getPrice());
