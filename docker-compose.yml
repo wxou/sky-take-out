@@ -13,7 +13,7 @@ services:
     ports:
       - "${DB_PORT:-3306}:3306"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - freshgo_mysql_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-freshgo_dev}"]
       interval: 10s
@@ -27,7 +27,7 @@ services:
     ports:
       - "${REDIS_PORT:-6379}:6379"
     volumes:
-      - redis_data:/data
+      - freshgo_redis_data:/data
     command: ["redis-server", "--appendonly", "yes"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -36,5 +36,5 @@ services:
       retries: 10
 
 volumes:
-  mysql_data:
-  redis_data:
+  freshgo_mysql_data:
+  freshgo_redis_data:
