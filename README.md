@@ -1,199 +1,126 @@
-# FreshGo / Sky Take-Out
+# FreshGo 生鲜即时配送平台
 
-基于 Spring Boot 的外卖系统学习项目，包含商家管理端、微信小程序端和 Maven 多模块后端。当前版本在原课程项目基础上补充了参数校验、订单状态并发保护、地址数据权限、下单幂等、BCrypt 密码迁移、Flyway 数据库迁移和本地基础设施编排。
+FreshGo 是在“苍穹外卖 / 瑞吉外卖”教学项目基础上进行的二次开发作品。项目保留了成熟的订单与商品接口，在此基础上完成命名空间迁移、生鲜商品领域扩展、可靠性加固、管理端与 UniApp 小程序品牌改造。
 
-## 项目组成
+> 本项目不声称从零原创。面试或代码审阅时，建议明确区分课程基线与独立完成的改造，重点展示 Git 提交、测试和设计取舍。
+
+## 项目结构
 
 ```text
 .
-├── sky-take-out/                 # Java 后端 Maven 聚合工程
-│   ├── sky-common/               # 常量、异常、工具、统一返回对象
-│   ├── sky-pojo/                 # Entity、DTO、VO
-│   └── sky-server/               # Controller、Service、Mapper、任务和配置
-├── project-sky-admin-vue-ts/     # Vue 2 + TypeScript 商家管理端
-├── mp-weixin/                    # 微信小程序编译产物（不含原始 UniApp 工程）
-└── docker-compose.yml            # MySQL 8、Redis 7
+├── freshgo-backend/     # Spring Boot + MyBatis Maven 多模块后端
+├── freshgo-admin/       # Vue 2 + TypeScript + Element UI 管理端
+├── freshgo-miniapp/     # UniApp 微信小程序源码
+├── docker-compose.yml   # MySQL 8 与 Redis 7 本地环境
+└── .env.example         # Docker 环境变量示例
 ```
+
+## 已完成的 FreshGo 改造
+
+- Maven 坐标、模块、Java 包名和启动类迁移到 `freshgo` / `com.freshgo`。
+- 数据库名和 Spring 配置前缀迁移为 `freshgo`，敏感配置改由本地文件或环境变量提供。
+- 生鲜商品增加 SKU、品牌、单位、净含量、产地、储存条件、保质期和展示库存字段。
+- Flyway V3 提供生鲜分类和演示商品数据；旧 `Dish` / `Setmeal` 类名与接口暂时保留，降低一次性重构风险。
+- 管理端支持生鲜商品字段维护、SKU 查询、展示库存查看，并使用 FreshGo 原创 SVG 标识和绿色主题。
+- 用可维护的 UniApp 源码替换小程序编译产物，完成 FreshGo 首页、文案、主题和本地联调配置。
+- 下单采用 `requestId` 幂等键；订单状态更新使用“订单 ID + 原状态”条件更新；订单金额由服务端重算。
+- 地址归属校验、BCrypt 渐进迁移、JWT 端隔离、事务原子性等可靠性改造均有后端测试覆盖。
+
+## 当前边界
+
+- `stock` 当前是展示库存，不参与下单扣减、预占或回补。
+- 配送时段、库存预占、售后流程尚未实现，适合作为后续独立 Git 提交继续演进。
+- `Dish` / `Setmeal`、`/admin/dish` 等内部命名暂时兼容旧接口；界面统一使用“商品 / 组合商品”。
+- 微信支付、OSS 和正式微信登录需要自行提供合规账号与凭据；仓库不包含真实密钥。
 
 ## 技术栈
 
 - Java 8+、Spring Boot 2.7、MyBatis、PageHelper、Druid
-- MySQL 8、Redis 7、Flyway
-- JWT、BCrypt、Spring Validation、WebSocket
-- Vue 2、TypeScript、Element UI、微信小程序
+- MySQL 8、Redis 7、Flyway、JWT、BCrypt、WebSocket
+- Vue 2、TypeScript、Element UI
+- UniApp、微信小程序
 
-## 本地快速启动
+## 本地启动
 
-### 1. 准备环境
-
-- JDK 8 或更高版本
-- Maven 3.8+
-- Docker Desktop / Docker Engine（用于 MySQL 和 Redis）
-- Node.js 14/16（仅管理端前端需要；旧版 Vue CLI 不建议直接使用最新 Node）
-
-### 2. 启动 MySQL 和 Redis
-
-PowerShell：
+### 1. MySQL 与 Redis
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d
-docker compose ps
 ```
 
-默认连接信息：
+默认数据库为 `freshgo`，默认开发密码为 `freshgo_dev`。请勿在真实环境使用默认凭据。
 
-| 服务 | 地址 | 默认值 |
-|---|---|---|
-| MySQL | `localhost:3306` | 数据库 `sky_take_out`，用户 `root`，密码 `sky_take_out_dev` |
-| Redis | `localhost:6379` | 无密码，数据库编号 `10` |
-
-如端口或密码冲突，请修改根目录 `.env`。该文件只供 Docker Compose 读取，不会提交到 Git；Spring Boot 不会自动加载它，因此还需要把相同的 `DB_*`、`REDIS_*` 值同步到环境变量或后端本地配置。
-
-### 3. 创建后端本地配置
+### 2. 后端
 
 ```powershell
-Copy-Item sky-take-out/sky-server/src/main/resources/application-dev.example.yml `
-  sky-take-out/sky-server/src/main/resources/application-dev.yml
+Copy-Item freshgo-backend/freshgo-server/src/main/resources/application-dev.example.yml `
+  freshgo-backend/freshgo-server/src/main/resources/application-dev.yml
+
+Set-Location freshgo-backend
+mvn clean test
+mvn spring-boot:run -pl freshgo-server
 ```
 
-示例配置支持通过环境变量覆盖数据库、Redis、微信和 OSS 参数。真实密钥只能放在本地配置、环境变量或密钥管理系统中，不要提交到仓库。
+服务默认地址为 `http://localhost:8080`，Knife4j 文档为 `http://localhost:8080/doc.html`。首次启动时 Flyway 会依次执行 V1、V2、V3。
 
-生产或共享环境必须显式设置两个独立且随机的 JWT 密钥：
+生产或共享环境必须设置两个不同的随机 JWT 密钥：
 
 ```powershell
-$env:SKY_ADMIN_JWT_SECRET = "替换为至少32字节的随机密钥"
-$env:SKY_USER_JWT_SECRET = "替换为另一个至少32字节的随机密钥"
+$env:FRESHGO_ADMIN_JWT_SECRET = "至少32字节的随机密钥"
+$env:FRESHGO_USER_JWT_SECRET = "另一个至少32字节的随机密钥"
 ```
 
-### 4. 启动后端
+### 3. 管理端
+
+旧 Vue CLI 工程推荐 Node.js 14/16：
 
 ```powershell
-Set-Location sky-take-out
-mvn clean package
-java -jar sky-server/target/sky-server-1.0-SNAPSHOT.jar
-```
-
-服务默认地址：`http://localhost:8080`，接口文档：`http://localhost:8080/doc.html`。
-
-首次创建空数据库时，Flyway 会自动创建 11 张业务表和演示数据。默认管理账号：
-
-- 用户名：`admin`
-- 密码：`123456`
-
-密码在数据库中以 BCrypt 保存。首次登录后请立即修改默认密码。
-
-### 5. 启动管理端
-
-```powershell
-Set-Location project-sky-admin-vue-ts
+Set-Location freshgo-admin
 npm install
 npm run serve
 ```
 
-开发环境后端地址位于 `.env.development`。生产构建使用 `npm run build`。
+Node.js 17+ 需要 OpenSSL 兼容参数，仓库已提供脚本：
 
-### 6. 微信小程序
+```powershell
+npm run serve:modern-node
+npm run build:modern-node
+```
 
-用微信开发者工具打开 `mp-weixin`。该目录是编译结果，不包含原始 UniApp/Vue 源码；仓库中对下单 `requestId` 的兼容修改位于编译后的 `common/vendor.js`，以后若重新获得并编译原始小程序工程，需要在源码中重新实现同样逻辑。
+### 4. 小程序
+
+1. 使用 HBuilderX 打开 `freshgo-miniapp`。
+2. 在 `freshgo-miniapp/utils/env.js` 中设置后端 HTTPS/WSS 地址。
+3. 在 `manifest.json` 或本地私有配置中填写自己的微信 AppID。
+4. 运行到微信开发者工具；本地调试可暂时关闭合法域名校验，发布前必须配置正式域名。
+
+小程序会在进入确认订单页时生成一次 `requestId`。重复点击或网络重试复用同一键，成功后才生成新键。
 
 ## 数据库迁移
 
-迁移脚本位于：
+迁移目录：`freshgo-backend/freshgo-server/src/main/resources/db/migration/`
 
-```text
-sky-take-out/sky-server/src/main/resources/db/migration/
-├── V1__baseline_schema.sql
-└── V2__password_and_order_idempotency.sql
-```
+- `V1__baseline_schema.sql`：课程基线表结构与演示数据。
+- `V2__password_and_order_idempotency.sql`：BCrypt 与订单幂等改造。
+- `V3__fresh_product_catalog.sql`：生鲜商品字段、分类和演示商品。
 
-- **空数据库**：依次执行 V1、V2，完成建表、演示数据和幂等字段创建。
-- **已有非空数据库且没有 Flyway 历史表**：`baseline-on-migrate` 会把现状标记为 V1，然后只执行 V2；不会执行 V1 中的建表和演示数据，也不会删除现有数据。
-- 已纳入 Flyway 后，不要修改已经执行过的迁移文件。后续结构变化应新增 `V3__...sql`、`V4__...sql`。
-- 首次在重要数据库启用前必须先备份，并用测试库演练迁移。
+已执行的迁移文件不可修改；后续库存、配送时段、售后等能力应新增 V4、V5 等迁移。
 
-## 下单幂等
-
-`POST /user/order/submit` 请求体新增必填字段：
-
-```json
-{
-  "requestId": "8cabde41-8353-4ac8-a6d2-5a7ccf132ced",
-  "addressBookId": 1,
-  "payMethod": 1,
-  "remark": "少辣",
-  "deliveryStatus": 1,
-  "tablewareStatus": 1,
-  "amount": 0.01
-}
-```
-
-规则：
-
-1. 客户端在用户开始一次下单操作时生成 UUID，最大 64 个字符。
-2. 网络超时、重复点击或重试时必须复用同一个 `requestId`。
-3. 首次成功返回后，下一次新订单必须生成新的 `requestId`。
-4. 数据库唯一索引 `(user_id, request_id)` 是最终并发防线；重复请求返回首次创建的订单，不会再次写订单明细或清空购物车。
-5. 同一个 `requestId` 不得用于不同的订单内容，否则服务端仍返回第一次创建的订单。
-
-## 密码兼容迁移
-
-- 新增员工和主动修改密码统一使用 BCrypt。
-- 历史员工表中合法的 32 位 MD5 密码仍可登录。
-- 旧密码验证成功后，服务端会立即把该账号密码升级为 BCrypt；迁移不要求停机或一次性重置所有账号。
-- 不识别明文密码或其他未知散列格式。
-
-## 数据权限
-
-用户地址的查询、更新、删除和设置默认地址均在 SQL 层同时限定 `id` 与当前 `user_id`。业务层还会覆盖客户端传入的用户 ID 并检查影响行数，避免通过猜测地址 ID 访问其他用户的数据。
-
-## 测试
-
-后端测试：
+## 验证
 
 ```powershell
-Set-Location sky-take-out
-mvn clean test
+# 后端测试
+Set-Location freshgo-backend
+mvn test
+
+# 管理端生产构建（Node 17+）
+Set-Location ../freshgo-admin
+npm run build:modern-node
 ```
 
-管理端测试：
+当前后端测试覆盖下单幂等、订单状态并发、服务端金额重算、地址归属和密码迁移等场景。管理端已在 Node.js 24 环境完成生产构建。
 
-```powershell
-Set-Location project-sky-admin-vue-ts
-npm run lint
-npm run test:unit
-```
+## 来源说明
 
-重点回归范围包括地址归属、订单状态并发、下单幂等、服务端金额计算、旧 MD5 升级和 BCrypt 登录。
-
-## 常用运维命令
-
-```powershell
-# 查看基础设施状态
-docker compose ps
-
-# 查看日志
-docker compose logs -f mysql
-docker compose logs -f redis
-
-# 停止容器但保留数据卷
-docker compose down
-
-# 重新启动
-docker compose up -d
-```
-
-不要在包含重要数据的环境执行 `docker compose down -v`，该命令会删除 MySQL 和 Redis 数据卷。
-
-## 配置与安全注意事项
-
-- `application-dev.yml`、`.env`、证书和私钥均已被忽略。
-- 示例中的默认密码和 JWT 开发密钥只能用于本机开发。
-- 正式环境应使用 HTTPS/WSS、限制 CORS 来源，并关闭开发登录和模拟支付能力。
-- 不要在日志中输出密码、完整 JWT、微信回调明文或云服务密钥。
-
-## 数据库基线来源
-
-V1 表结构参考了公开的苍穹外卖课程 `sky.sql`，并按当前实体和 Mapper 做了核对，同时升级为 `utf8mb4`、补充查询索引、使用 BCrypt 管理员密码以及少量可离线使用的演示数据：
-
-- <https://github.com/shuhongfan/sky-take-out/tree/main/%E8%B5%84%E6%96%99/day01/%E6%95%B0%E6%8D%AE%E5%BA%93>
+项目基线来自公开的“苍穹外卖 / 瑞吉外卖”教学项目，数据库 V1 和原始业务接口沿用其领域结构；FreshGo 的命名空间迁移、生鲜商品扩展、数据库 V2/V3、可靠性加固、测试、两端品牌视觉和小程序源码接入为本仓库后续改造内容。请保留本说明并遵守原项目相关许可。
