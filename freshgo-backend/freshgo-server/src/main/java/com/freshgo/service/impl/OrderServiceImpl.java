@@ -130,6 +130,10 @@ public class OrderServiceImpl implements OrderService {
         orders.setPackAmount(0);
         orders.setTablewareNumber(ordersSubmitDTO.getTablewareNumber() == null
                 ? 0 : ordersSubmitDTO.getTablewareNumber());
+        orders.setDeliveryStatus(ordersSubmitDTO.getDeliveryStatus() == null
+                ? 1 : ordersSubmitDTO.getDeliveryStatus());
+        orders.setTablewareStatus(ordersSubmitDTO.getTablewareStatus() == null
+                ? 1 : ordersSubmitDTO.getTablewareStatus());
         orders.setNumber(snowflake.nextIdStr());
         orders.setPhone(addressBook.getPhone());
         orders.setConsignee(addressBook.getConsignee());

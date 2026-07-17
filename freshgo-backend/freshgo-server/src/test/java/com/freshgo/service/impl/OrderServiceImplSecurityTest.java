@@ -145,6 +145,8 @@ class OrderServiceImplSecurityTest {
         Orders savedOrder = orderCaptor.getValue();
         assertEquals(0, new BigDecimal("25.00").compareTo(savedOrder.getAmount()));
         assertEquals(0, savedOrder.getPackAmount());
+        assertEquals(1, savedOrder.getDeliveryStatus());
+        assertEquals(1, savedOrder.getTablewareStatus());
         verify(addressBookMapper).getByIdAndUserId(ADDRESS_ID, USER_ID);
         verify(shoppingCartMapper).deleteByUserId(USER_ID);
     }
